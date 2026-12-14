@@ -101,7 +101,8 @@
         .font-old-english { 
             font-family: 'Old English Text MT', 'Engravers Old English BT', 'UnifrakturMaguntia', serif !important; 
             font-weight: normal !important;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.01em;
+            word-spacing: -0.14em;
         }
         .font-sans-body { font-family: 'Beautifully Delicious', 'Montserrat', Arial, sans-serif !important; }
         .font-acta-body { font-family: 'Montserrat', Arial, Helvetica, sans-serif !important; }
@@ -704,7 +705,7 @@
                 </div>
 
                 <!-- FORMATO DIPLOMADO (A4 - FUNETEC / FUNSODER) -->
-                <div id="diplomadoContainer" class="hidden print-container relative bg-white w-full h-full shadow-2xl overflow-hidden flex flex-col justify-between font-sans-body" style="width: 794px; height: 1123px; padding: 28px 52px 76px 52px;">
+                <div id="diplomadoContainer" class="hidden print-container relative bg-white w-full h-full shadow-2xl overflow-hidden flex flex-col justify-start font-sans-body" style="width: 794px; height: 1123px; padding: 48px 56px 92px 56px;">
                     
                     <!-- Marca de Agua de Fondo -->
                     <div id="diplomadoWatermarkContainer" class="absolute inset-0 z-[1] pointer-events-none overflow-hidden select-none"></div>
@@ -715,59 +716,59 @@
                     <!-- ENCABEZADO DEL DIPLOMADO -->
                     <div class="text-center w-full relative z-10">
                         <h1 class="font-old-english text-black m-0" style="font-size: 3.45rem; line-height: 1;">Institución de Educación</h1>
-                        <h1 class="font-old-english text-black text-center" style="font-size: 1.75rem; line-height: 1.1; margin: 4px 0 0 0;">para el Trabajo y Desarrollo Humano</h1>
+                        <h1 class="font-old-english text-black text-center" style="font-size: 1.75rem; line-height: 1.08; margin: 4px 0 0 0;">para el Trabajo y Desarrollo Humano</h1>
                         
-                        <div class="flex justify-center items-center" style="height: 130px; margin-top: 14px; margin-bottom: 4px;">
-                            <img id="diplomadoLogoImg" src="https://image2url.com/r2/default/images/1794871466482-77784fd0-4da0-49a8-b9e8-836b0bc58270.png" alt="Logo Institución" style="height: 128px; width: auto; max-width: 100%;" class="object-contain" crossorigin="anonymous" />
+                        <div class="flex justify-center items-center" style="height: 132px; margin-top: 14px; margin-bottom: 6px;">
+                            <img id="diplomadoLogoImg" src="https://image2url.com/r2/default/images/1794871466482-77784fd0-4da0-49a8-b9e8-836b0bc58270.png" alt="Logo Institución" style="height: 130px; width: auto; max-width: 100%;" class="object-contain" crossorigin="anonymous" />
                         </div>
 
-                        <h2 id="diplomadoShortName" class="font-bold text-black tracking-widest uppercase" style="font-size: 1.75rem; line-height: 1.1; margin: 0 0 4px 0;">FUNETEC</h2>
-                        <h3 id="diplomadoFullName" class="font-semibold text-black uppercase tracking-wider" style="font-size: 0.95rem; line-height: 1.2; margin: 0 0 2px 0;">FUNDACION EDUCATIVA TECNICA DE LA COSTA</h3>
-                        <p id="diplomadoMotto" class="text-[0.82rem] text-gray-800 font-semibold italic m-0" style="margin-bottom: 6px;">&lt;&lt;&lt; Educamos con calidad &gt;&gt;&gt;</p>
+                        <h2 id="diplomadoShortName" class="font-bold text-black tracking-widest uppercase" style="font-size: 1.8rem; line-height: 1.1; margin: 0 0 4px 0;">FUNETEC</h2>
+                        <h3 id="diplomadoFullName" class="font-semibold text-black uppercase tracking-wider" style="font-size: 0.95rem; line-height: 1.2; margin: 0 0 3px 0;">FUNDACION EDUCATIVA TECNICA DE LA COSTA</h3>
+                        <p id="diplomadoMotto" class="text-[0.82rem] text-gray-800 font-semibold italic m-0" style="margin-bottom: 8px;">&lt;&lt;&lt; Educamos con calidad &gt;&gt;&gt;</p>
                         
-                        <p id="diplomadoApprovalLine1" class="text-[0.88rem] text-gray-800 font-medium m-0 tracking-wide" style="line-height: 1.35;">Aprobado por la Secretaría de Educación Distrital de Barranquilla mediante</p>
-                        <p id="diplomadoApprovalLine2" class="text-[0.88rem] text-gray-800 font-medium m-0 tracking-wide" style="line-height: 1.35;">Resolución N° 06077 del 19 de octubre de 2023.</p>
-                        <p class="text-[0.88rem] text-gray-800 font-medium m-0 tracking-wide" style="line-height: 1.35;">Educación para el Trabajo y Desarrollo Humano.EDTH</p>
+                        <p id="diplomadoApprovalLine1" class="text-[0.9rem] text-gray-800 font-medium m-0" style="line-height: 1.35;">Aprobado por la Secretaría de Educación Distrital de Barranquilla mediante</p>
+                        <p id="diplomadoApprovalLine2" class="text-[0.9rem] text-gray-800 font-medium m-0" style="line-height: 1.35;">Resolución N° 06077 del 19 de octubre de 2023.</p>
+                        <p class="text-[0.9rem] text-gray-800 font-medium m-0" style="line-height: 1.35;">Educación para el Trabajo y Desarrollo Humano.EDTH</p>
                     </div>
 
                     <!-- CUERPO CENTRAL DEL DIPLOMADO -->
-                    <div class="text-center w-full relative z-10 flex flex-col items-center my-auto">
-                        <p class="text-black font-bold tracking-wider uppercase" style="font-size: 1.05rem; margin: 0 0 12px 0;">HACE CONSTAR QUE ASISTIO Y APROBO EL DIPLOMADO EN :</p>
+                    <div class="text-center w-full relative z-10 flex flex-col items-center" style="margin-top: 28px;">
+                        <p class="text-black font-bold tracking-wide uppercase" style="font-size: 1.1rem; margin: 0 0 12px 0;">HACE CONSTAR QUE ASISTIO Y APROBO EL DIPLOMADO EN :</p>
                         
-                        <div id="diplomadoCourseContainer" style="height: 84px; margin: 4px 0 6px 0;" class="flex items-center justify-center w-full px-4 overflow-visible">
-                            <h2 id="displayDiplomadoCourse" class="font-old-english text-black m-0 text-center w-full overflow-visible" style="font-size: 46px; line-height: 1.2; padding-bottom: 4px; word-break: break-word;">Dermocosmiatría Facial</h2>
+                        <div id="diplomadoCourseContainer" style="min-height: 56px; max-height: 78px; margin: 2px 0 8px 0;" class="flex items-center justify-center w-full px-4 overflow-visible">
+                            <h2 id="displayDiplomadoCourse" class="font-old-english text-black m-0 text-center w-full overflow-visible" style="font-size: 48px; line-height: 1.12; word-break: break-word;">Dermocosmiatría Facial</h2>
                         </div>
                         
-                        <p class="text-black font-bold uppercase" style="font-size: 1.05rem; margin: 4px 0 6px 0;">A:</p>
+                        <p class="text-black font-bold uppercase" style="font-size: 1.05rem; margin: 4px 0 8px 0;">A:</p>
                         
-                        <div id="diplomadoNameContainer" style="height: 76px; margin-bottom: 4px;" class="flex items-center justify-center w-full px-4 overflow-visible">
-                            <h2 id="displayDiplomadoName" class="font-old-english text-black m-0 text-center w-full overflow-visible" style="font-size: 48px; line-height: 1.2; padding-bottom: 2px; word-break: break-word;"></h2>
+                        <div id="diplomadoNameContainer" style="min-height: 56px; max-height: 76px; margin-bottom: 6px;" class="flex items-center justify-center w-full px-4 overflow-visible">
+                            <h2 id="displayDiplomadoName" class="font-old-english text-black m-0 text-center w-full overflow-visible" style="font-size: 48px; line-height: 1.12; word-break: break-word;"></h2>
                         </div>
                         
                         <!-- Identificación FUNETEC Diplomado -->
-                        <p id="diplomadoIdLineFunetec" class="font-old-english text-black" style="font-size: 1.5rem; line-height: 1.25; margin: 4px 0 16px 0;">
-                            <span id="diplomadoIdCodeFunetec">C.C.</span> N° <span id="diplomadoIdNumFunetec"></span> &nbsp; de &nbsp;<span id="diplomadoExpCityFunetec"></span>
+                        <p id="diplomadoIdLineFunetec" class="font-old-english text-black" style="font-size: 1.5rem; line-height: 1.2; margin: 4px 0 18px 0;">
+                            <span id="diplomadoIdCodeFunetec">C.C.</span> N° <span id="diplomadoIdNumFunetec"></span> de <span id="diplomadoExpCityFunetec"></span>
                         </p>
 
                         <!-- Identificación FUNSODER Diplomado -->
-                        <p id="diplomadoIdLineFunsoder" class="hidden font-old-english text-black" style="font-size: 1.5rem; line-height: 1.25; margin: 4px 0 16px 0;">
-                            <span id="diplomadoIdCodeFunsoder">CC</span>.N° <span id="diplomadoIdNumFunsoder"></span> &nbsp;&nbsp;Expedido en <span id="diplomadoExpCityFunsoder"></span>
+                        <p id="diplomadoIdLineFunsoder" class="hidden font-old-english text-black" style="font-size: 1.5rem; line-height: 1.2; margin: 4px 0 18px 0;">
+                            <span id="diplomadoIdCodeFunsoder">CC</span>.N° <span id="diplomadoIdNumFunsoder"></span> Expedido en <span id="diplomadoExpCityFunsoder"></span>
                         </p>
                         
-                        <p class="text-[0.9rem] text-gray-800 font-medium tracking-wider leading-relaxed" style="margin: 0 0 16px 0;">
+                        <p class="text-[0.9rem] text-gray-800 font-medium leading-relaxed" style="margin: 0 0 14px 0;">
                             por haber cursado y aprobado el diplomado en mención, con una <br>intensidad de <span id="diplomadoHours">160</span> horas
                         </p>
                         
-                        <p class="text-[0.9rem] text-gray-800 font-medium tracking-wider m-0">
+                        <p class="text-[0.9rem] text-gray-800 font-medium m-0">
                             Dado en <span id="diplomadoGivenCity"></span> a los <span id="diplomadoDay"></span> días del mes de <span id="diplomadoMonth"></span> de <span id="diplomadoYear"></span>
                         </p>
                     </div>
 
                     <!-- BLOQUE DE FIRMAS DEL DIPLOMADO (2 Firmas Horizontales) -->
-                    <div class="w-full flex justify-between items-end z-20 px-6" style="height: 120px; margin-bottom: 12px;">
+                    <div class="w-full flex justify-between items-end z-20 px-6" style="height: 112px; margin-top: 34px; margin-bottom: 12px;">
                         <!-- Firma Izquierda -->
                         <div class="text-center" style="width: 245px;">
-                            <div id="diplomadoLeftSignContainer" style="height: 68px;" class="flex items-end justify-center mb-1 relative overflow-visible"></div>
+                            <div id="diplomadoLeftSignContainer" style="height: 64px;" class="flex items-end justify-center mb-1 relative overflow-visible"></div>
                             <div class="border-t border-black w-full mb-1 relative z-20" style="border-top: 1px solid #000;"></div>
                             <p id="diplomadoLeftSignName" class="font-bold text-[10.5px] text-black uppercase m-0 leading-tight"></p>
                             <p id="diplomadoLeftSignRole" class="text-[10.5px] text-black m-0 leading-tight font-medium"></p>
@@ -775,7 +776,7 @@
 
                         <!-- Firma Derecha -->
                         <div class="text-center" style="width: 245px;">
-                            <div id="diplomadoRightSignContainer" style="height: 68px;" class="flex items-end justify-center mb-1 relative overflow-visible"></div>
+                            <div id="diplomadoRightSignContainer" style="height: 64px;" class="flex items-end justify-center mb-1 relative overflow-visible"></div>
                             <div class="border-t border-black w-full mb-1 relative z-20" style="border-top: 1px solid #000;"></div>
                             <p id="diplomadoRightSignName" class="font-bold text-[10.5px] text-black uppercase m-0 leading-tight"></p>
                             <p id="diplomadoRightSignRole" class="text-[10.5px] text-black m-0 leading-tight font-medium"></p>
