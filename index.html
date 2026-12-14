@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUNETEC | Generador de Certificados</title>
+    <link rel="icon" href="https://image2url.com/r2/default/images/1794871466482-77784fd0-4da0-49a8-b9e8-836b0bc58270.png" type="image/png">
+    
+    <!-- Librerías para Generación de PDF y Excel Masivo -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    
+    <!-- Respaldo de Tailwind CSS estático + CDN dinámico -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+    <!-- Estilos Nativos Completos -->
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            border-width: 0;
+            border-style: solid;
+            border-color: #e5e7eb;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #111827;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        img, svg { display: block; max-width: 100%; }
+        button, input, select, textarea { font-family: inherit; font-size: 100%; line-height: 1.15; margin: 0; }
+        button { cursor: pointer; background-color: transparent; background-image: none; }
+        .font-serif-title { font-family: 'Times New Roman', Times, serif !important; }
+        .hidden { display: none !important; }
+
+        .fixed { position: fixed; } .absolute { position: absolute; } .relative { position: relative; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .z-10 { z-index: 10; } .z-20 { z-index: 20; } .z-50 { z-index: 50; } .z-\[1\] { z-index: 1; } .z-\[100\] { z-index: 100; } .z-\[110\] { z-index: 110; }
+
+        .flex { display: flex; } .flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; }
+        .flex-1 { flex: 1 1 0%; } .shrink-0 { flex-shrink: 0; }
+        .items-center { align-items: center; } .items-end { align-items: flex-end; }
+        .justify-center { justify-content: center; } .justify-between { justify-content: space-between; }
+
+        .grid { display: grid; } .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); } .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+        .gap-1 { gap: 0.25rem; } .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .gap-3 { gap: 0.75rem; }
+
+        .w-full { width: 100%; } .w-1\/3 { width: 33.333333%; } .w-2\/3 { width: 66.666667%; } .w-12 { width: 3rem; } .w-16 { width: 4rem; } .w-20 { width: 5rem; } .w-28 { width: 7rem; } .w-48 { width: 12rem; } .w-64 { width: 16rem; }
+        .h-full { height: 100%; } .h-screen { height: 100vh; } .h-12 { height: 3rem; } .h-16 { height: 4rem; } .h-28 { height: 7rem; } .h-32 { height: 8rem; }
+        .max-w-sm { max-width: 24rem; } .max-w-md { max-width: 28rem; } .max-w-5xl { max-width: 64rem; } .max-h-24 { max-height: 6rem; } .max-h-64 { max-height: 16rem; } .max-h-72 { max-height: 18rem; }
+
+        .mx-auto { margin-left: auto; margin-right: auto; } .my-auto { margin-top: auto; margin-bottom: auto; } .m-0 { margin: 0; } .mt-0 { margin-top: 0; } .mt-1 { margin-top: 0.25rem; } .mt-1\.5 { margin-top: 0.375rem; } .mt-2 { margin-top: 0.5rem; } .mt-3 { margin-top: 0.75rem; } .mt-4 { margin-top: 1rem; } .mt-5 { margin-top: 1.25rem; } .mt-6 { margin-top: 1.5rem; }
+        .mb-0 { margin-bottom: 0; } .mb-1 { margin-bottom: 0.25rem; } .mb-2 { margin-bottom: 0.5rem; } .mb-3 { margin-bottom: 0.75rem; } .mb-4 { margin-bottom: 1rem; } .mb-5 { margin-bottom: 1.25rem; } .mb-6 { margin-bottom: 1.5rem; } .mb-8 { margin-bottom: 2rem; }
+
+        .p-1 { padding: 0.25rem; } .p-1\.5 { padding: 0.375rem; } .p-2 { padding: 0.5rem; } .p-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; } .p-3 { padding: 0.75rem; } .p-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; } .p-4 { padding: 1rem; } .p-6 { padding: 1.5rem; } .p-8 { padding: 2rem; } .p-10 { padding: 2.5rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; } .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; } .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } .px-4 { padding-left: 1rem; padding-right: 1rem; } .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; } .px-12 { padding-left: 3rem; padding-right: 3rem; } .px-16 { padding-left: 4rem; padding-right: 4rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; } .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; } .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; } .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; } .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; } .py-4 { padding-top: 1rem; padding-bottom: 1rem; } .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .pt-2 { padding-top: 0.5rem; } .pt-3 { padding-top: 0.75rem; } .pt-4 { padding-top: 1rem; } .pt-6 { padding-top: 1.5rem; } .pt-12 { padding-top: 3rem; } .pb-2 { padding-bottom: 0.5rem; } .pb-5 { padding-bottom: 1.25rem; } .pb-8 { padding-bottom: 2rem; } .pb-10 { padding-bottom: 2.5rem; }
+        .pl-8 { padding-left: 2rem; } .pl-11 { padding-left: 2.75rem; } .pr-1 { padding-right: 0.25rem; } .pr-2 { padding-right: 0.5rem; }
+
+        .space-y-1 > * + * { margin-top: 0.25rem; } .space-y-2 > * + * { margin-top: 0.5rem; } .space-y-2\.5 > * + * { margin-top: 0.625rem; } .space-y-3 > * + * { margin-top: 0.75rem; } .space-y-4 > * + * { margin-top: 1rem; }
+
+        .bg-white { background-color: #ffffff; } .bg-gray-50 { background-color: #f9fafb; } .bg-gray-100 { background-color: #f3f4f6; } .bg-gray-200 { background-color: #e5e7eb; } .bg-gray-300 { background-color: #d1d5db; } .bg-gray-700 { background-color: #374151; } .bg-gray-800 { background-color: #1f2937; } .bg-gray-900 { background-color: #111827; }
+        .bg-red-50 { background-color: #fef2f2; } .bg-red-100 { background-color: #fee2e2; } .bg-red-600 { background-color: #dc2626; } .bg-red-700 { background-color: #b91c1c; }
+        .bg-green-100 { background-color: #dcfce7; } .bg-green-500 { background-color: #22c55e; } .bg-green-600 { background-color: #16a34a; } .bg-green-700 { background-color: #15803d; }
+        .bg-blue-50 { background-color: #eff6ff; } .bg-blue-100 { background-color: #dbeafe; } .bg-blue-600 { background-color: #2563eb; } .bg-blue-700 { background-color: #1d4ed8; }
+
+        .text-white { color: #ffffff; } .text-black { color: #000000; } .text-gray-300 { color: #d1d5db; } .text-gray-400 { color: #9ca3af; } .text-gray-500 { color: #6b7280; } .text-gray-600 { color: #4b5563; } .text-gray-700 { color: #374151; } .text-gray-800 { color: #1f2937; } .text-gray-900 { color: #111827; }
+        .text-red-500 { color: #ef4444; } .text-red-600 { color: #dc2626; } .text-red-700 { color: #b91c1c; } .text-red-800 { color: #991b1b; }
+        .text-green-700 { color: #15803d; } .text-green-800 { color: #166534; } .text-blue-600 { color: #2563eb; } .text-blue-700 { color: #1d4ed8; } .text-blue-800 { color: #1e40af; } .text-blue-900 { color: #1e3a8a; }
+
+        .border { border-width: 1px; } .border-2 { border-width: 2px; } .border-t { border-top-width: 1px; } .border-r { border-right-width: 1px; } .border-dashed { border-style: dashed; }
+        .border-black { border-color: #000000; } .border-gray-100 { border-color: #f3f4f6; } .border-gray-200 { border-color: #e5e7eb; } .border-gray-300 { border-color: #d1d5db; } .border-red-100 { border-color: #fee2e2; } .border-red-200 { border-color: #fecaca; } .border-red-400 { border-color: #f87171; } .border-green-200 { border-color: #bbf7d0; } .border-blue-200 { border-color: #bfdbfe; } .border-blue-300 { border-color: #93c5fd; }
+
+        .rounded { border-radius: 0.25rem; } .rounded-md { border-radius: 0.375rem; } .rounded-lg { border-radius: 0.5rem; } .rounded-xl { border-radius: 0.75rem; } .rounded-2xl { border-radius: 1rem; } .rounded-full { border-radius: 9999px; }
+
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); } .shadow { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); } .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); } .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); } .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+
+        .text-center { text-align: center; } .text-xs { font-size: 0.75rem; line-height: 1rem; } .text-sm { font-size: 0.875rem; line-height: 1.25rem; } .text-lg { font-size: 1.125rem; line-height: 1.75rem; } .text-xl { font-size: 1.25rem; line-height: 1.75rem; } .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .font-normal { font-weight: 400; } .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+        .uppercase { text-transform: uppercase; } .lowercase { text-transform: lowercase; } .underline { text-decoration: underline; } .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .leading-tight { line-height: 1.25; } .leading-relaxed { line-height: 1.625; } .tracking-wide { letter-spacing: 0.025em; } .tracking-wider { letter-spacing: 0.05em; } .tracking-widest { letter-spacing: 0.1em; } .whitespace-pre-line { white-space: pre-line; }
+
+        .object-contain { object-fit: contain; } .object-bottom { object-position: bottom; } .overflow-hidden { overflow: hidden; } .overflow-visible { overflow: visible; } .overflow-y-auto { overflow-y: auto; } .pointer-events-none { pointer-events: none; } .select-none { user-select: none; } .outline-none { outline: 2px solid transparent; outline-offset: 2px; } .resize-none { resize: none; } .min-w-0 { min-width: 0; }
+
+        /* Custom Fonts - Replicating Engravers' Old English BT */
+        .font-old-english { 
+            font-family: 'Old English Text MT', 'Engravers Old English BT', 'UnifrakturMaguntia', serif !important; 
+            font-weight: normal !important;
+            letter-spacing: 0.02em;
+        }
+        .font-sans-body { font-family: 'Beautifully Delicious', 'Montserrat', Arial, sans-serif !important; }
+        .font-acta-body { font-family: 'Montserrat', Arial, Helvetica, sans-serif !important; }
+        .text-justify { text-align: justify; }
+
+        /* Tamaños exactos de texto del certificado */
+        .text-\[8px\] { font-size: 8px; } .text-\[9px\] { font-size: 9px; } .text-\[10px\] { font-size: 10px; } .text-\[11px\] { font-size: 11px; } .text-\[12px\] { font-size: 12px; } .text-\[13px\] { font-size: 13px; } .text-\[15px\] { font-size: 15px; } .text-\[0\.85rem\] { font-size: 0.85rem; } .text-\[0\.9rem\] { font-size: 0.9rem; } .text-\[2\.1rem\] { font-size: 2.1rem; } .text-\[2\.2rem\] { font-size: 2.2rem; } .text-\[2\.4rem\] { font-size: 2.4rem; }
+        .min-h-\[2\.5rem\] { min-height: 2.5rem; } .min-h-\[3rem\] { min-height: 3rem; }
+
+        /* Posicionamiento exacto */
+        .top-3\.5 { top: 0.875rem; } .top-4 { top: 1rem; } .top-10 { top: 2.5rem; } .top-1\/2 { top: 50%; }
+        .left-2\.5 { left: 0.625rem; } .left-4 { left: 1rem; } .left-1\/2 { left: 50%; }
+        .right-4 { right: 1rem; } .right-16 { right: 4rem; }
+        .origin-center { transform-origin: center; }
+
+        #sidebar input[type="text"], #sidebar input[type="password"], #sidebar input[type="number"], #sidebar textarea, #sidebar select {
+            background-color: #ffffff; border: 1px solid #d1d5db; border-radius: 0.375rem; color: #111827;
+        }
+        #sidebar input[type="text"]:focus, #sidebar input[type="password"]:focus, #sidebar input[type="number"]:focus, #sidebar textarea:focus, #sidebar select:focus {
+            border-color: #dc2626; box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2); outline: none;
+        }
+        input[type="range"] { accent-color: #dc2626; cursor: pointer; }
+
+        @media (min-width: 768px) {
+            .md\:flex-row { flex-direction: row !important; }
+            .md\:w-\[26rem\] { width: 26rem !important; }
+        }
+
+        /* Impresión */
+        @media print {
+            @page { size: A4 portrait; margin: 0; }
+            body { margin: 0; padding: 0; background: white; }
+            .no-print { display: none !important; }
+            #previewWrapper { display: block !important; padding: 0 !important; background: white !important; overflow: visible !important; position: static !important; }
+            #documentScaleWrapper { position: static !important; transform: none !important; left: auto !important; top: auto !important; width: 100vw !important; height: 100vh !important; margin: 0 !important; }
+            .print-container { width: 100vw !important; height: 100vh !important; max-width: none !important; box-shadow: none !important; padding: 2rem !important; margin: 0 !important; }
+            svg circle, svg path, #qrImageContainer, #qrImageContainer img, #watermarkContainer, #watermarkContainer img { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+        
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #d32f2f; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-900 overflow-hidden">
+    
+    <!-- Pantalla de Carga de Proceso -->
+    <div id="loadingOverlay" style="background-color: rgba(17, 24, 39, 0.85);" class="hidden fixed inset-0 z-[100] flex flex-col items-center justify-center text-white no-print">
+        <div class="loader mb-4"></div>
+        <h2 id="loadingTitle" class="text-xl font-bold mb-2">Procesando...</h2>
+        <p id="loadingText" class="text-sm text-gray-300 text-center px-4">Generando documento...</p>
+        <div id="loadingProgressContainer" class="hidden w-64 mt-4">
+            <div class="w-full bg-gray-700 rounded-full h-2.5 overflow-hidden">
+                <div id="loadingProgressBar" class="bg-green-500 h-2.5 rounded-full transition-all duration-200" style="width: 0%;"></div>
+            </div>
+            <p id="loadingProgressCount" class="text-xs text-gray-300 text-center mt-1.5 font-semibold">0 / 0</p>
+        </div>
+    </div>
+
+    <!-- Modal de Mensajes y Confirmaciones -->
+    <div id="customModal" style="background-color: rgba(17, 24, 39, 0.65);" class="hidden fixed inset-0 z-[110] flex items-center justify-center no-print p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full p-6 border border-gray-100 text-center">
+            <p id="customModalMessage" class="text-sm text-gray-800 font-medium whitespace-pre-line mb-6"></p>
+            <div id="customModalButtons" class="flex justify-center gap-3"></div>
+        </div>
+    </div>
+
+    <!-- PANTALLA DE INICIO: SELECCIÓN DE INSTITUCIÓN -->
+    <div id="institutionSelectorScreen" class="fixed inset-0 z-[90] bg-gray-100 flex flex-col items-center justify-center p-6 no-print overflow-y-auto">
+        <div class="max-w-3xl w-full bg-white rounded-2xl shadow-2xl border border-gray-200 p-8 text-center">
+            <h1 class="text-2xl font-bold text-gray-900 mb-2">Sistema Generador de Diplomas y Actas</h1>
+            <p class="text-sm text-gray-600 mb-8">Seleccione la institución con la que desea trabajar:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Botón FUNETEC -->
+                <button type="button" onclick="selectInstitution('FUNETEC')" class="group flex flex-col items-center justify-between p-6 bg-gray-50 hover:bg-red-50 border-2 border-gray-200 hover:border-red-600 rounded-xl transition-all shadow-sm hover:shadow-md">
+                    <div class="h-32 flex items-center justify-center mb-4">
+                        <img src="https://image2url.com/r2/default/images/1794871466482-77784fd0-4da0-49a8-b9e8-836b0bc58270.png" alt="Logo FUNETEC" class="max-h-28 w-auto object-contain" />
+                    </div>
+                    <div class="w-full">
+                        <span class="block text-xl font-bold text-gray-900 mb-1">FUNETEC</span>
+                        <span class="block text-xs text-gray-500 font-medium mb-4">Fundación Educativa Técnica de la Costa</span>
+                        <span class="inline-block w-full py-2.5 px-4 bg-red-600 group-hover:bg-red-700 text-white text-xs font-bold rounded-lg uppercase tracking-wider transition-colors">
+                            Ingresar a FUNETEC
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Botón FUNSODER -->
+                <button type="button" onclick="selectInstitution('FUNSODER')" class="group flex flex-col items-center justify-between p-6 bg-gray-50 hover:bg-blue-50 border-2 border-gray-200 hover:border-blue-600 rounded-xl transition-all shadow-sm hover:shadow-md">
+                    <div class="h-32 flex items-center justify-center mb-4">
+                        <img src="https://image2url.com/r2/default/images/1793235674026-9d79c259-c967-438f-bf63-df0c2afe9d91.png" onerror="this.onerror=null;this.src='https://www.image2url.com/r2/default/images/1793235674026-9d79c259-c967-438f-bf63-df0c2afe9d91.png';" alt="Logo FUNSODER" class="max-h-28 w-auto object-contain" />
+                    </div>
+                    <div class="w-full">
+                        <span class="block text-xl font-bold text-gray-900 mb-1">FUNSODER</span>
+                        <span class="block text-xs text-gray-500 font-medium mb-4">Apartado Institucional FUNSODER</span>
+                        <span class="inline-block w-full py-2.5 px-4 bg-blue-600 group-hover:bg-blue-700 text-white text-xs font-bold rounded-lg uppercase tracking-wider transition-colors">
+                            Ingresar a FUNSODER
+                        </span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- APLICACIÓN PRINCIPAL GENERADOR -->
+    <div id="mainApp" class="hidden flex-col md:flex-row h-screen">
+        
+        <div id="sidebar" class="no-print w-full md:w-[26rem] bg-white border-r border-gray-200 p-6 shadow-lg flex flex-col z-20 h-full overflow-y-auto shrink-0 custom-scrollbar">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800">Panel Administrativo</h2>
+                    <span id="activeInstitutionBadge" class="inline-block mt-1 px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-100 text-red-800">FUNETEC</span>
+                </div>
+                <div class="flex flex-col items-end gap-1.5">
+                    <button type="button" onclick="backToInstitutionSelector()" class="text-xs font-bold text-gray-700 hover:text-black bg-gray-100 hover:bg-gray-200 px-2.5 py-1 rounded border border-gray-300 transition-colors" title="Volver a elegir institución">Cambiar Institución</button>
+                    <button type="button" onclick="resetStudentForm()" class="text-xs font-semibold text-blue-600 hover:text-blue-800 underline" title="Limpiar formulario para un nuevo estudiante">Limpiar Datos</button>
+                </div>
+            </div>
+
+            <!-- Sección: Carga Masiva desde Excel -->
+            <div class="mb-5 bg-blue-50 border border-blue-200 rounded-xl p-3.5 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-xs font-bold text-blue-900 uppercase tracking-wide flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-700"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line></svg>
+                        <span>Carga Masiva (Excel)</span>
+                    </h3>
+                    <span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">CC · TI · PPT</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="downloadExcelTemplate()" class="flex items-center justify-center gap-1.5 bg-white hover:bg-blue-100 text-blue-800 border border-blue-300 py-2 px-2.5 rounded-lg text-[11px] font-bold transition-colors shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>Plantilla Excel</span>
+                    </button>
+                    <button type="button" onclick="document.getElementById('uploadExcel').click()" class="flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white py-2 px-2.5 rounded-lg text-[11px] font-bold transition-colors shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <span>Subir Excel</span>
+                    </button>
+                    <input type="file" id="uploadExcel" accept=".xlsx,.xls,.csv" class="hidden" />
+                </div>
+
+                <!-- Panel Activo cuando hay un lote cargado -->
+                <div id="batchPanel" class="hidden mt-3 pt-3 border-t border-blue-200 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p id="batchFileName" class="text-[11px] font-bold text-gray-800 truncate"></p>
+                            <p id="batchStats" class="text-[10px] font-semibold text-green-700"></p>
+                        </div>
+                        <button type="button" onclick="clearBatchUpload()" class="shrink-0 text-[10px] font-bold text-red-600 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 px-2 py-1 rounded">Quitar</button>
+                    </div>
+
+                    <div id="batchWarnings" class="hidden bg-red-50 border border-red-200 rounded-lg p-2 text-[10px] text-red-800 max-h-24 overflow-y-auto custom-scrollbar"></div>
+
+                    <!-- Navegador de vista previa del lote -->
+                    <div class="flex items-center justify-between bg-white border border-blue-200 rounded-lg p-1.5">
+                        <button type="button" onclick="prevBatchStudent()" class="px-2 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold" title="Estudiante anterior">◀</button>
+                        <div class="text-center px-2 min-w-0 flex-1">
+                            <p id="batchNavCounter" class="text-[10px] font-bold text-blue-700">1 / 1</p>
+                            <p id="batchNavName" class="text-[11px] font-semibold text-gray-800 truncate"></p>
+                        </div>
+                        <button type="button" onclick="nextBatchStudent()" class="px-2 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold" title="Siguiente estudiante">▶</button>
+                    </div>
+
+                    <!-- Botones de exportación masiva -->
+                    <div class="grid grid-cols-1 gap-2">
+                        <button type="button" onclick="downloadBatchZIP()" class="w-full flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white py-2 px-3 rounded-lg text-xs font-bold transition-colors shadow-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            <span>DESCARGAR ZIP (CARPETAS: DIPLOMA + ACTA)</span>
+                        </button>
+                        <button type="button" onclick="downloadBatchMergedPDF()" class="w-full flex items-center justify-center gap-1.5 bg-gray-800 hover:bg-gray-900 text-white py-2 px-3 rounded-lg text-xs font-bold transition-colors shadow-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                            <span>DESCARGAR PDF UNIDO (DIPLOMA + ACTA)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-4 flex-1">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Nombre Completo</label>
+                    <input type="text" id="inputName" name="name" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-sm font-medium" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Documento de Identidad</label>
+                    <div class="flex gap-2">
+                        <select id="inputIdType" name="idType" class="w-20 px-2 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-sm font-medium bg-white">
+                            <option value="CC">CC</option>
+                            <option value="NIT">NIT</option>
+                            <option value="PPT">PPT</option>
+                            <option value="TI">TI</option>
+                        </select>
+                        <input type="text" id="inputId" name="id" class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-sm font-medium" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Nombre del Curso</label>
+                    <select id="inputCourse" name="course" class="w-full px-2 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-xs font-medium bg-white">
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Registro de Programa</label>
+                    <input type="text" id="inputProgramRegistry" name="programRegistry" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-sm font-medium" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Ciudad Exp. (ID)</label>
+                        <input type="text" id="inputExpCity" name="expCity" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-sm font-medium" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Ciudad Emisión</label>
+                        <input type="text" id="inputGivenCity" name="givenCity" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-sm font-medium" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Horas</label>
+                    <input type="number" id="inputHours" name="hours" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-sm font-medium" />
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-xs font-semibold text-gray-600 uppercase">Fecha de Emisión</label>
+                        <button type="button" onclick="setTodayDate()" class="text-[10px] font-bold text-blue-600 hover:text-blue-800 underline" title="Restablecer a la fecha de hoy">Usar fecha de hoy</button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="block text-[10px] font-semibold text-gray-500 uppercase mb-1">Día</label>
+                            <input type="text" id="inputDay" name="day" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-sm font-medium" />
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold text-gray-500 uppercase mb-1">Mes</label>
+                            <input type="text" id="inputMonth" name="month" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-sm font-medium" />
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold text-gray-500 uppercase mb-1">Año</label>
+                            <input type="text" id="inputYear" name="year" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-sm font-medium" />
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Libro N°</label>
+                        <input type="text" id="inputBook" name="book" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-sm font-medium" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Acta N°</label>
+                        <input type="text" id="inputActaNumber" name="actaNumber" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-sm font-medium" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Folio N°</label>
+                        <input type="text" id="inputFolio" name="folio" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 outline-none text-sm font-medium" />
+                    </div>
+                </div>
+
+                <!-- Sección: Marca de Agua (Fondo 7x10) -->
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-xs font-bold text-gray-800 uppercase">Marca de Agua (Fondo PDF 7x10)</h3>
+                        <select id="inputWatermarkMode" name="watermarkMode" class="px-2 py-1 border border-gray-300 rounded text-[11px] font-semibold bg-white outline-none">
+                            <option value="grid">Cuadrícula 7x10 (Todo el PDF)</option>
+                            <option value="full">Imagen Completa</option>
+                        </select>
+                    </div>
+                    <div class="bg-gray-50 p-2.5 rounded-lg border border-gray-200">
+                        <div class="flex justify-between text-[10px] font-semibold text-gray-600 uppercase mb-1">
+                            <span>Intensidad / Visibilidad</span>
+                            <span id="watermarkOpacityValue" class="text-red-600 font-bold">25%</span>
+                        </div>
+                        <input type="range" id="inputWatermarkOpacity" name="watermarkOpacity" min="1" max="100" value="25" class="w-full" />
+                    </div>
+                </div>
+
+                    <!-- Configuración de Firmas -->
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-bold text-gray-800">Configuración de Firmas (3)</h3>
+                        <span id="cloudSyncBadge" class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">Conectando nube...</span>
+                    </div>
+                    <!-- Aviso de permisos Firestore (solo visible si Firebase bloquea la escritura/lectura) -->
+                    <div id="firestoreRulesHelp" class="hidden mb-4 bg-red-50 border border-red-200 rounded-lg p-3 text-left">
+                        <p class="text-[11px] font-bold text-red-800 mb-1">Permisos de Firestore bloqueados</p>
+                        <p class="text-[10px] text-red-700 leading-relaxed mb-2">
+                            En tu consola de Firebase &rarr; <strong>Firestore Database &rarr; Reglas</strong>, pega estas reglas y haz clic en <strong>Publicar</strong>:
+                        </p>
+                        <pre id="firestoreRulesCode" class="bg-white border border-red-200 rounded p-2 text-[9px] text-gray-800 overflow-x-auto mb-2 select-all">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /firmas_institucionales/{docId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}</pre>
+                        <button type="button" onclick="copyFirestoreRules()" class="w-full py-1.5 px-2 bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold rounded transition-colors">
+                            Copiar reglas de Firestore
+                        </button>
+                    </div>
+                    <div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs font-bold text-gray-700">Firma Izquierda (Rector)</h4>
+                            <span id="sign1SavedStatus" class="hidden text-[10px] font-bold text-green-700">Guardada</span>
+                        </div>
+                        <div class="space-y-2">
+                            <div><label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Nombre</label><input type="text" id="inputSign1Name" name="sign1Name" class="w-full px-2 py-1.5 border border-gray-300 rounded outline-none text-xs font-medium" /></div>
+                            <div><label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Cargo</label><input type="text" id="inputSign1Role" name="sign1Role" class="w-full px-2 py-1.5 border border-gray-300 rounded outline-none text-xs font-medium" /></div>
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="block text-[10px] font-semibold text-gray-600 uppercase">Subir Imagen</label>
+                                    <button type="button" id="clearSign1Btn" onclick="clearSignatureImage(1)" class="hidden text-[10px] font-bold text-red-600 hover:text-red-800 underline">Quitar imagen</button>
+                                </div>
+                                <input type="file" id="uploadSign1" accept="image/*" class="w-full text-xs text-gray-500" />
+                            </div>
+                            <div class="pt-2 border-t border-gray-200 mt-2">
+                                <label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Tamaño (%)</label><input type="range" id="inputSign1Size" name="sign1Size" min="20" max="300" value="100" class="w-full" />
+                                <div class="grid grid-cols-2 gap-2 mt-2">
+                                    <div><label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Mover ↔ (X)</label><input type="range" id="inputSign1X" name="sign1X" min="-150" max="150" value="0" class="w-full" /></div>
+                                    <div><label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Mover ↕ (Y)</label><input type="range" id="inputSign1Y" name="sign1Y" min="-100" max="100" value="0" class="w-full" /></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs font-bold text-gray-700">Firma Centro (Coordinadora)</h4>
+                            <span id="sign2SavedStatus" class="hidden text-[10px] font-bold text-green-700">Guardada</span>
+                        </div>
+                        <div class="space-y-2">
+                            <div><label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Nombre</label><input type="text" id="inputSign2Name" name="sign2Name" class="w-full px-2 py-1.5 border border-gray-300 rounded outline-none text-xs font-medium" /></div>
+                            <div><label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Cargo</label><input type="text" id="inputSign2Role" name="sign2Role" class="w-full px-2 py-1.5 border border-gray-300 rounded outline-none text-xs font-medium" /></div>
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="block text-[10px] font-semibold text-gray-600 uppercase">Subir Imagen</label>
+                                    <button type="button" id="clearSign2Btn" onclick="clearSignatureImage(2)" class="hidden text-[10px] font-bold text-red-600 hover:text-red-800 underline">Quitar imagen</button>
+                                </div>
+                                <input type="file" id="uploadSign2" accept="image/*" class="w-full text-xs text-gray-500" />
+                            </div>
+                            <div class="pt-2 border-t border-gray-200 mt-2">
+                                <label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Tamaño (%)</label><input type="range" id="inputSign2Size" name="sign2Size" min="20" max="300" value="100" class="w-full" />
+                                <div class="grid grid-cols-2 gap-2 mt-2">
+                                    <div><label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Mover ↔ (X)</label><input type="range" id="inputSign2X" name="sign2X" min="-150" max="150" value="0" class="w-full" /></div>
+                                    <div><label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Mover ↕ (Y)</label><input type="range" id="inputSign2Y" name="sign2Y" min="-100" max="100" value="0" class="w-full" /></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-lg border border-gray-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs font-bold text-gray-700">Firma Derecha (Secretaria)</h4>
+                            <span id="sign3SavedStatus" class="hidden text-[10px] font-bold text-green-700">Guardada</span>
+                        </div>
+                        <div class="space-y-2">
+                            <div><label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Nombre</label><input type="text" id="inputSign3Name" name="sign3Name" class="w-full px-2 py-1.5 border border-gray-300 rounded outline-none text-xs font-medium" /></div>
+                            <div><label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Cargo</label><input type="text" id="inputSign3Role" name="sign3Role" class="w-full px-2 py-1.5 border border-gray-300 rounded outline-none text-xs font-medium" /></div>
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="block text-[10px] font-semibold text-gray-600 uppercase">Subir Imagen</label>
+                                    <button type="button" id="clearSign3Btn" onclick="clearSignatureImage(3)" class="hidden text-[10px] font-bold text-red-600 hover:text-red-800 underline">Quitar imagen</button>
+                                </div>
+                                <input type="file" id="uploadSign3" accept="image/*" class="w-full text-xs text-gray-500" />
+                            </div>
+                            <div class="pt-2 border-t border-gray-200 mt-2">
+                                <label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Tamaño (%)</label><input type="range" id="inputSign3Size" name="sign3Size" min="20" max="300" value="100" class="w-full" />
+                                <div class="grid grid-cols-2 gap-2 mt-2">
+                                    <div><label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Mover ↔ (X)</label><input type="range" id="inputSign3X" name="sign3X" min="-150" max="150" value="0" class="w-full" /></div>
+                                    <div><label class="block text-[10px] font-semibold text-gray-600 uppercase mb-1">Mover ↕ (Y)</label><input type="range" id="inputSign3Y" name="sign3Y" min="-100" max="100" value="0" class="w-full" /></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón Individual -->
+                <div class="mt-6 pt-6 border-t border-gray-200 flex flex-col gap-2.5 pb-8">
+                    <button type="button" onclick="downloadIndividualPDF()" class="w-full flex items-center justify-center gap-2 bg-green-600 text-white py-3 px-4 rounded-lg text-xs font-bold hover:bg-green-700 transition-colors shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>DESCARGAR PDF (DIPLOMA + ACTA)</span>
+                    </button>
+                    <button type="button" onclick="downloadIndividualZIP()" class="w-full flex items-center justify-center gap-2 bg-blue-600 text-white py-2.5 px-4 rounded-lg text-xs font-bold hover:bg-blue-700 transition-colors shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                        <span>DESCARGAR ZIP (CARPETA CON 2 PDFs)</span>
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- VISTA PREVIA (DOCUMENTO) -->
+        <div id="previewWrapper" class="flex-1 relative overflow-hidden bg-gray-300 z-10">
+            <!-- Selector de Vista: Diploma / Acta de Grado -->
+            <div class="absolute top-4 left-4 z-50 bg-white p-1 rounded-lg shadow-md border border-gray-200 flex items-center gap-1 no-print">
+                <button type="button" id="btnViewDiploma" onclick="setActiveView('diploma')" class="px-3 py-1.5 rounded-md text-xs font-bold bg-red-600 text-white transition-colors">
+                    Ver Diploma
+                </button>
+                <button type="button" id="btnViewActa" onclick="setActiveView('acta')" class="px-3 py-1.5 rounded-md text-xs font-bold text-gray-700 hover:bg-gray-100 transition-colors">
+                    Ver Acta de Grado
+                </button>
+            </div>
+
+            <button type="button" onclick="toggleSidebar()" class="absolute top-4 right-4 z-50 bg-white p-2.5 rounded-lg shadow-md border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-black transition-all flex items-center gap-2 no-print">
+                <svg id="iconCollapse" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="block"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                <svg id="iconExpand" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+                <span id="textToggleSidebar" class="text-sm font-semibold">Ocultar Panel</span>
+            </button>
+
+            <div id="documentScaleWrapper" class="absolute top-1/2 left-1/2 origin-center" style="width: 794px; height: 1123px; transform: translate(-50%, -50%) scale(0.7);">
+                <div id="documentContainer" class="print-container relative bg-white w-full h-full shadow-2xl overflow-hidden flex flex-col justify-between font-sans-body" style="width: 794px; height: 1123px; padding: 24px 52px 112px 52px;">
+                    
+                    <!-- Marca de Agua de Fondo -->
+                    <div id="watermarkContainer" class="absolute inset-0 z-[1] pointer-events-none overflow-hidden select-none"></div>
+
+                    <!-- Cinta Bandera de Colombia (Inferior Izquierda - Al ras de la página) -->
+                    <img id="ribbonImg" src="https://image2url.com/r2/default/images/1794873150220-671d7ae7-1515-40ae-a62b-9ab7fa3665fa.png" alt="Cinta Tricolor" style="position: absolute; bottom: -75px; left: 24px; width: 245px; height: auto;" class="object-contain z-20 pointer-events-none select-none" crossorigin="anonymous" />
+
+                    <!-- ENCABEZADO COMPACTO -->
+                    <div class="text-center w-full relative z-10">
+                        <h1 class="font-old-english text-black m-0" style="font-size: 3.5rem; line-height: 1;">Institución de Educación</h1>
+                        <h1 class="font-old-english text-black text-center" style="font-size: 1.75rem; line-height: 1.1; margin: 4px 0 0 0;">para el Trabajo y Desarrollo Humano</h1>
+                        
+                        <div class="flex justify-center items-center" style="height: 125px; margin-top: 14px; margin-bottom: 2px;">
+                            <!-- Logo principal de la institución -->
+                            <img id="mainLogoImg" src="https://image2url.com/r2/default/images/1794871466482-77784fd0-4da0-49a8-b9e8-836b0bc58270.png" alt="Logo Institución" style="height: 125px; width: auto; max-width: 100%;" class="object-contain" crossorigin="anonymous" />
+                        </div>
+                        <h2 id="displayInstitutionShortName" class="font-bold text-black tracking-widest uppercase" style="font-size: 1.75rem; line-height: 1.1; margin: 0 0 4px 0;">FUNETEC</h2>
+                        <h3 id="displayInstitutionFullName" class="font-semibold text-black uppercase tracking-wider" style="font-size: 0.95rem; line-height: 1.2; margin: 0 0 6px 0;">FUNDACION EDUCATIVA TECNICA DE LA COSTA</h3>
+                        
+                        <p id="displayApprovalLine1" class="text-[0.9rem] text-gray-800 font-medium m-0 tracking-wide" style="text-transform: none; line-height: 1.35;">Aprobado por la secretaria de educación distrital según</p>
+                        <p id="displayApprovalLine2" class="text-[0.9rem] text-gray-800 font-medium m-0 tracking-wide" style="text-transform: none; line-height: 1.35;">Licencia de funcionamiento N.° 06077 del 19 de octubre de 2023</p>
+                        <p class="text-[0.9rem] text-gray-800 font-medium m-0 tracking-wide" style="text-transform: none; line-height: 1.35;">Registro de programa N.° <span id="displayProgramRegistry"></span></p>
+                    </div>
+
+                    <!-- CUERPO CENTRAL SIN ESPACIOS DESPERDICIADOS -->
+                    <div class="text-center w-full relative z-10 flex flex-col items-center my-auto">
+                        <p class="text-black font-bold tracking-widest uppercase" style="font-size: 1.1rem; margin: 0 0 12px 0;">EXPIDE EL CERTIFICADO DE :</p>
+                        
+                        <h2 class="font-old-english text-black m-0" style="font-size: 2.35rem; line-height: 1.15; white-space: nowrap;">Técnico Laboral Por Competencia En:</h2>
+                        
+                        <div id="courseContainer" style="height: 82px; margin: 6px 0 4px 0;" class="flex items-center justify-center w-full px-4 overflow-visible">
+                            <h2 id="displayCourse" class="font-old-english text-black m-0 text-center w-full overflow-visible" style="font-size: 44px; line-height: 1.22; padding-bottom: 4px; word-break: break-word;"></h2>
+                        </div>
+                        
+                        <p class="text-black font-bold uppercase" style="font-size: 1.05rem; margin: 2px 0 4px 0;">A:</p>
+                        
+                        <div id="nameContainer" style="height: 72px; margin-bottom: 0px;" class="flex items-center justify-center w-full px-4 overflow-visible">
+                            <h2 id="displayName" class="font-old-english text-black m-0 text-center w-full overflow-visible" style="font-size: 48px; line-height: 1.22; padding-bottom: 0px; word-break: break-word;"></h2>
+                        </div>
+                        
+                        <div style="margin-top: 2px;" class="w-full flex flex-col items-center relative z-20">
+                            <p id="displayIdLineFunetec" class="text-[0.85rem] text-gray-800 font-medium tracking-wider" style="text-transform: none; margin: 0 0 12px 0;">
+                                Identificado con <span id="displayIdText">cédula de ciudadanía</span> N° <span id="displayId"></span> Expedida en <span id="displayExpCity"></span>
+                            </p>
+                            <p id="displayIdLineFunsoder" class="hidden font-old-english text-black" style="font-size: 1.45rem; line-height: 1.2; margin: 2px 0 14px 0;">
+                                <span id="displayIdShortCode">CC</span>.N° <span id="displayIdFunsoder"></span> &nbsp;&nbsp;Expedido en <span id="displayExpCityFunsoder"></span>
+                            </p>
+                            
+                            <p class="text-[0.85rem] text-gray-800 font-medium tracking-wider leading-relaxed" style="text-transform: none; margin: 0 0 12px 0;">
+                                por haber cursado y aprobado el programa de técnico laboral en mención, con <br>una intensidad de <span id="displayHours"></span> horas
+                            </p>
+                            
+                            <p class="text-[0.85rem] text-gray-800 font-medium tracking-wider" style="text-transform: none; margin: 0 0 10px 0;">
+                                Dado en <span id="displayGivenCity"></span> a los <span id="displayDay"></span> días del mes de <span id="displayMonth" class="lowercase"></span> <span id="displayYear"></span>
+                            </p>
+                            <p class="text-[0.85rem] text-gray-800 font-medium tracking-wider m-0" style="text-transform: none;">
+                                Anotado en el libro N° <span id="displayBook" class="px-4">___</span> Folio N° <span id="displayFolio" class="px-4">___</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- BLOQUE DE FIRMAS BIEN ENCUADRADO DENTRO DE LA HOJA -->
+                    <div class="w-full flex justify-between items-end z-20" style="height: 165px; margin-bottom: 10px;">
+                        <!-- Firma Izquierda (Rector - Arriba) -->
+                        <div class="text-center" style="width: 220px; margin-bottom: 54px;">
+                            <div id="sign1ImageContainer" style="height: 65px;" class="flex items-end justify-center mb-1 relative overflow-visible">
+                                <svg viewBox="0 0 200 80" style="width: 175px; height: 100%;" class="object-contain relative z-10" stroke="black" fill="none"><path d="M 40,60 C 20,40 50,20 60,30 C 70,40 40,70 60,60 C 80,50 90,40 100,50 C 110,60 100,70 120,60 C 140,50 160,30 150,20 C 140,10 130,40 140,50 C 150,60 170,40 180,30" stroke-width="1.5" stroke-linecap="round" /></svg>
+                            </div>
+                            <div class="border-t border-black w-full mb-1 relative z-20" style="border-top: 1px solid #000;"></div>
+                            <p id="displaySign1Name" class="font-bold text-[10px] text-black uppercase m-0 leading-tight"></p>
+                            <p id="displaySign1Role" class="text-[10px] text-black m-0 leading-tight font-medium"></p>
+                        </div>
+
+                        <!-- Firma Central (Coordinadora - Abajo) -->
+                        <div class="text-center" style="width: 220px; margin-bottom: 0px;">
+                            <div id="sign2ImageContainer" style="height: 65px;" class="flex items-end justify-center mb-1 relative overflow-visible">
+                                <svg viewBox="0 0 200 80" style="width: 175px; height: 100%;" class="object-contain relative z-10" stroke="black" fill="none"><path d="M 50,50 C 60,20 80,30 90,60 C 100,70 110,30 120,20 C 130,10 140,40 130,60 C 120,80 100,50 90,40" stroke-width="1.5" stroke-linecap="round" /></svg>
+                            </div>
+                            <div class="border-t border-black w-full mb-1 relative z-20" style="border-top: 1px solid #000;"></div>
+                            <p id="displaySign2Name" class="font-bold text-[10px] text-black uppercase m-0 leading-tight"></p>
+                            <p id="displaySign2Role" class="text-[10px] text-black m-0 leading-tight font-medium"></p>
+                        </div>
+
+                        <!-- Firma Derecha (Secretaria - Arriba) -->
+                        <div class="text-center" style="width: 220px; margin-bottom: 54px;">
+                            <div id="sign3ImageContainer" style="height: 65px;" class="flex items-end justify-center mb-1 relative overflow-visible">
+                                <svg viewBox="0 0 200 80" style="width: 175px; height: 100%;" class="object-contain relative z-10" stroke="black" fill="none"><path d="M 30,70 L 80,20 L 60,60 L 100,30 L 90,60 L 130,40 L 120,60 L 160,30 C 170,40 160,70 170,60 C 180,50 190,40 180,30" stroke-width="1.5" stroke-linecap="round" /><path d="M 160,40 C 170,30 180,70 160,60 C 140,50 180,20 190,40" stroke-width="1.5" /></svg>
+                            </div>
+                            <div class="border-t border-black w-full mb-1 relative z-20" style="border-top: 1px solid #000;"></div>
+                            <p id="displaySign3Name" class="font-bold text-[10px] text-black uppercase m-0 leading-tight"></p>
+                            <p id="displaySign3Role" class="text-[10px] text-black m-0 leading-tight font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FORMATO ACTA DE GRADO (A4) -->
+                <div id="actaContainer" class="hidden print-container relative bg-white w-full h-full shadow-2xl overflow-hidden flex flex-col justify-between font-acta-body" style="width: 794px; height: 1123px; padding: 38px 62px 34px 62px;">
+                    
+                    <!-- Sello / Marca de Agua sutil de fondo -->
+                    <div class="absolute inset-0 z-[1] flex items-center justify-center pointer-events-none select-none">
+                        <img id="actaWatermarkLogo" src="https://image2url.com/r2/default/images/1794871466482-77784fd0-4da0-49a8-b9e8-836b0bc58270.png" alt="" style="width: 380px; height: auto; opacity: 0.08;" class="object-contain" crossorigin="anonymous" />
+                    </div>
+
+                    <!-- ENCABEZADO INSTITUCIONAL -->
+                    <div class="text-center w-full relative z-10">
+                        <div class="flex justify-center items-center" style="height: 76px; margin-bottom: 4px;">
+                            <img id="actaMainLogoImg" src="https://image2url.com/r2/default/images/1794871466482-77784fd0-4da0-49a8-b9e8-836b0bc58270.png" alt="Logo Institución" style="height: 74px; width: auto; max-width: 100%;" class="object-contain" crossorigin="anonymous" />
+                        </div>
+                        <h2 id="actaInstitutionShortName" class="font-bold text-black tracking-widest uppercase m-0" style="font-size: 1.3rem; line-height: 1.15;">FUNETEC</h2>
+                        <p id="actaNit" class="font-semibold text-gray-900 m-0" style="font-size: 0.85rem; line-height: 1.35;">NIT: 901625140-4</p>
+                        <h3 id="actaInstitutionFullName" class="font-bold text-black uppercase tracking-wide m-0" style="font-size: 0.95rem; line-height: 1.35;">FUNDACIÓN EDUCATIVA TÉCNICA DE LA COSTA</h3>
+                        <p class="font-semibold text-gray-900 uppercase m-0" style="font-size: 0.84rem; line-height: 1.35;">INSTITUCIÓN EDUCATIVA PARA EL TRABAJO Y DESARROLLO HUMANO</p>
+                        <p id="actaLicenseLine" class="font-medium text-gray-800 m-0" style="font-size: 0.84rem; line-height: 1.35;">Licencia de Funcionamiento 06077 de 2023</p>
+                        <p id="actaSecretariatLine" class="font-medium text-gray-800 m-0" style="font-size: 0.84rem; line-height: 1.35;">Secretaría de Educación Distrital.</p>
+                    </div>
+
+                    <!-- DATOS DE REGISTRO (LIBRO, ACTA, FOLIO) -->
+                    <div class="w-full relative z-10" style="margin-top: 18px; margin-bottom: 12px;">
+                        <p class="text-gray-900 font-semibold m-0" style="font-size: 0.9rem; line-height: 1.55;">Libro de Registro N°: <span id="actaBook" class="font-bold text-black">___</span></p>
+                        <p class="text-gray-900 font-semibold m-0" style="font-size: 0.9rem; line-height: 1.55;">Acta de Grado N°: <span id="actaNumber" class="font-bold text-black">___</span></p>
+                        <p class="text-gray-900 font-semibold m-0" style="font-size: 0.9rem; line-height: 1.55;">Folio N°: <span id="actaFolio" class="font-bold text-black">___</span></p>
+                    </div>
+
+                    <!-- CUERPO DEL ACTA DE GRADO -->
+                    <div class="w-full relative z-10 flex-1 flex flex-col justify-center">
+                        <p class="text-gray-900 text-justify m-0" style="font-size: 0.91rem; line-height: 1.6;">
+                            En el <span id="actaJurisdictionType">Distrito</span> de <span id="actaCity1">Barranquilla</span>, a los <span id="actaDay1"></span> días del mes de <span id="actaMonth1" class="lowercase"></span> de <span id="actaYear1"></span>, se reunieron con el fin de llevar a cabo el acto de graduación, los suscritos <span id="actaSignatoriesIntro">Director y la Secretaria General del Instituto de Educación para el Desarrollo Humano, de la Fundación Educativa Técnica de la Costa FUNETEC, aprobado a través de la licencia de funcionamiento 06077 del 2023</span>, comprobada la Situación Académica de los estudiantes, se procedió a otorgar el certificado de Técnico Laboral por Competencias en <strong id="actaCourse1" class="uppercase text-black"></strong>, según el registro de programa N° <span id="actaRegistry"></span>, los graduandos cuyos nombres, apellidos y documento de identificación se relaciona a continuación:
+                        </p>
+
+                        <!-- Bloque Destacado del Graduando -->
+                        <div class="text-center w-full" style="margin: 22px 0;">
+                            <p id="actaStudentName" class="font-bold text-black uppercase m-0" style="font-size: 1.15rem; letter-spacing: 0.03em; line-height: 1.3;"></p>
+                            <p class="font-semibold text-gray-900 m-0" style="font-size: 0.96rem; margin-top: 4px;">
+                                <span id="actaIdShortType">C.C.</span> <span id="actaIdNumber"></span> de <span id="actaExpCity"></span>
+                            </p>
+                        </div>
+
+                        <p class="text-gray-900 text-justify m-0" style="font-size: 0.91rem; line-height: 1.6;">
+                            Quien cumplió satisfactoriamente todos los requisitos académicos exigidos por la Ley General de Educación y el reglamento del Programa para optar por el título de:
+                        </p>
+
+                        <!-- Título Otorgado -->
+                        <div class="text-center w-full" style="margin: 16px 0;">
+                            <p class="font-semibold text-black m-0" style="font-size: 0.98rem; line-height: 1.35;">Técnico Laboral por Competencia en:</p>
+                            <p id="actaCourse2" class="font-bold text-black uppercase m-0" style="font-size: 1.08rem; letter-spacing: 0.02em; margin-top: 4px; line-height: 1.3;"></p>
+                        </div>
+
+                        <p class="text-gray-900 text-justify m-0" style="font-size: 0.91rem; line-height: 1.6; margin-top: 8px;">
+                            En testimonio de lo anterior, se firma y sella por <span id="actaDirectorTitleText">el director general</span> <strong id="actaDirectorText" class="uppercase text-black"></strong>, <span id="actaSecretaryTitleText">secretaria general</span> <strong id="actaSecretaryText" class="uppercase text-black"></strong>.
+                        </p>
+
+                        <p class="text-gray-900 m-0" style="font-size: 0.91rem; line-height: 1.6; margin-top: 14px;">
+                            Dado en <span id="actaCity2">Barranquilla</span>, a los <span id="actaDay2"></span> días del mes de <span id="actaMonth2" class="lowercase"></span> de <span id="actaYear2"></span>.
+                        </p>
+                    </div>
+
+                    <!-- BLOQUE DE FIRMAS DEL ACTA (Sincronizadas con localStorage) -->
+                    <div class="w-full flex justify-between items-end relative z-20" style="height: 165px; margin-top: 8px; margin-bottom: 12px;">
+                        <!-- Firma Izquierda (Director General) -->
+                        <div class="text-center" style="width: 210px; margin-bottom: 52px;">
+                            <div id="actaSign1ImageContainer" style="height: 62px;" class="flex items-end justify-center mb-1 relative overflow-visible"></div>
+                            <div class="border-t border-black w-full mb-1 relative z-20" style="border-top: 1px solid #000;"></div>
+                            <p id="actaSign1Name" class="font-bold text-[10px] text-black uppercase m-0 leading-tight"></p>
+                            <p id="actaSign1Role" class="text-[10px] text-black m-0 leading-tight font-medium">Director General</p>
+                        </div>
+
+                        <!-- Firma Centro (Coordinadora Académica) -->
+                        <div class="text-center" style="width: 210px; margin-bottom: 0px;">
+                            <div id="actaSign2ImageContainer" style="height: 62px;" class="flex items-end justify-center mb-1 relative overflow-visible"></div>
+                            <div class="border-t border-black w-full mb-1 relative z-20" style="border-top: 1px solid #000;"></div>
+                            <p id="actaSign2Name" class="font-bold text-[10px] text-black uppercase m-0 leading-tight"></p>
+                            <p id="actaSign2Role" class="text-[10px] text-black m-0 leading-tight font-medium">Coordinadora Académica</p>
+                        </div>
+
+                        <!-- Firma Derecha (Secretaria General) -->
+                        <div class="text-center" style="width: 210px; margin-bottom: 52px;">
+                            <div id="actaSign3ImageContainer" style="height: 62px;" class="flex items-end justify-center mb-1 relative overflow-visible"></div>
+                            <div class="border-t border-black w-full mb-1 relative z-20" style="border-top: 1px solid #000;"></div>
+                            <p id="actaSign3Name" class="font-bold text-[10px] text-black uppercase m-0 leading-tight"></p>
+                            <p id="actaSign3Role" class="text-[10px] text-black m-0 leading-tight font-medium">Secretaria General</p>
+                        </div>
+                    </div>
+
+                    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+                    <div class="w-full text-center relative z-10 border-t border-gray-300 pt-2">
+                        <p id="actaFooterAddress" class="text-[11px] text-gray-700 font-medium m-0" style="line-height: 1.4;">Dirección: Calle 47 No 18-24 Barranquilla-Atlántico.</p>
+                        <p id="actaFooterPhone" class="text-[11px] text-gray-700 font-medium m-0" style="line-height: 1.4;">Teléfono: 3016455592-3046781679</p>
+                        <p id="actaFooterEmail" class="text-[11px] text-gray-700 font-medium m-0" style="line-height: 1.4;">E-mail: coordinacionacademicafunetec01@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conexión Firebase (Persistencia en la Nube para FUNETEC y FUNSODER) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const userFirebaseConfig = {
+            apiKey: "AIzaSyCJRDjFsFpq9OAriIkU3XiyrQHKP3YGmQU",
+            authDomain: "dipimasyactasfunetecyfunsoder.firebaseapp.com",
+            projectId: "dipimasyactasfunetecyfunsoder",
+            storageBucket: "dipimasyactasfunetecyfunsoder.firebasestorage.app",
+            messagingSenderId: "715872159291",
+            appId: "1:715872159291:web:c13ca75481088329e93e1e"
+        };
+
+        const activeAppId = typeof __app_id !== 'undefined' ? __app_id : 'dipimasyactasfunetecyfunsoder';
+        const app = initializeApp(userFirebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let firebaseUser = null;
+        let unsubscribeSignatures = null;
+        let saveDebounceTimer = null;
+
+        function setCloudBadge(text, isReady, isError = false) {
+            const badge = document.getElementById('cloudSyncBadge');
+            const helpBox = document.getElementById('firestoreRulesHelp');
+            if (!badge) return;
+            badge.textContent = text;
+            if (isError) {
+                badge.className = 'text-[10px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded';
+                if (helpBox) helpBox.classList.remove('hidden');
+            } else if (isReady) {
+                badge.className = 'text-[10px] font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded';
+                if (helpBox) helpBox.classList.add('hidden');
+            } else {
+                badge.className = 'text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded';
+            }
+        }
+
+        window.copyFirestoreRules = function() {
+            const codeEl = document.getElementById('firestoreRulesCode');
+            if (!codeEl) return;
+            const temp = document.createElement('textarea');
+            temp.value = codeEl.textContent;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                if (typeof window.showNotice === 'function') {
+                    window.showNotice('Reglas copiadas. Pégalas en Firebase Console > Firestore Database > Reglas y haz clic en Publicar.');
+                }
+            } catch (_) {}
+            document.body.removeChild(temp);
+        };
+
+        function getSignaturesDocRef(instKey) {
+            const cleanInst = (instKey === 'FUNSODER') ? 'FUNSODER' : 'FUNETEC';
+            return doc(db, 'firmas_institucionales', cleanInst);
+        }
+
+        window.subscribeCloudSignatures = function(instKey) {
+            if (unsubscribeSignatures) {
+                unsubscribeSignatures();
+                unsubscribeSignatures = null;
+            }
+            if (!firebaseUser) return;
+
+            const docRef = getSignaturesDocRef(instKey);
+            unsubscribeSignatures = onSnapshot(docRef, (snap) => {
+                if (snap.exists() && typeof window.applyRemoteSignaturesData === 'function') {
+                    window.applyRemoteSignaturesData(instKey, snap.data());
+                }
+                setCloudBadge('Guardado en nube', true);
+            }, (error) => {
+                console.warn('Permisos pendientes en Firestore:', error.code || error.message);
+                setCloudBadge('Configurar reglas Firebase', false, true);
+            });
+        };
+
+        window.saveCloudSignatures = function(instKey, payload) {
+            if (!firebaseUser) return;
+            if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
+            setCloudBadge('Guardando...', false);
+
+            saveDebounceTimer = setTimeout(async () => {
+                try {
+                    const docRef = getSignaturesDocRef(instKey);
+                    await setDoc(docRef, {
+                        ...payload,
+                        institution: instKey,
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                    setCloudBadge('Guardado en nube', true);
+                } catch (err) {
+                    console.warn('No se pudo escribir en Firestore por reglas:', err.code || err.message);
+                    setCloudBadge('Configurar reglas Firebase', false, true);
+                }
+            }, 350);
+        };
+
+        (async () => {
+            try {
+                const cred = await signInAnonymously(auth);
+                firebaseUser = cred.user;
+                setCloudBadge('Guardado en nube', true);
+                if (window.currentActiveInstitution) {
+                    window.subscribeCloudSignatures(window.currentActiveInstitution);
+                }
+            } catch (err) {
+                console.error('Error de autenticación en la nube:', err);
+                setCloudBadge('Sin conexión nube', false, true);
+            }
+        })();
+    </script>
+
+    <!-- Integración Lógica -->
+    <script>
+        const WATERMARK_URL_DIRECT = "https://image2url.com/r2/default/images/1794870357814-d95db9d4-4089-48a1-977d-1a1f74672c54.png";
+        const LOGO_FUNETEC_URL = "https://image2url.com/r2/default/images/1794871466482-77784fd0-4da0-49a8-b9e8-836b0bc58270.png";
+        const LOGO_FUNSODER_URL = "https://image2url.com/r2/default/images/1793235674026-9d79c259-c967-438f-bf63-df0c2afe9d91.png";
+        const WATERMARK_FUNSODER_URL = "https://image2url.com/r2/default/images/1793235674026-9d79c259-c967-438f-bf63-df0c2afe9d91.png";
+        const RIBBON_URL_DIRECT = "https://image2url.com/r2/default/images/1794873150220-671d7ae7-1515-40ae-a62b-9ab7fa3665fa.png";
+        const SPANISH_MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+        const defaultSignatureSVGs = {};
+        const signaturesMemoryCache = {};
+
+        const INSTITUTIONS_CONFIG = {
+            FUNETEC: {
+                shortName: 'FUNETEC',
+                nit: 'NIT: 901625140-4',
+                fullNameDiploma: 'FUNDACION EDUCATIVA TECNICA DE LA COSTA',
+                fullNameActa: 'FUNDACIÓN EDUCATIVA TÉCNICA DE LA COSTA',
+                showFullNameInDiploma: true,
+                approvalLine1: 'Aprobado por la secretaria de educación distrital según',
+                approvalLine2: 'Licencia de funcionamiento N.° 06077 del 19 de octubre de 2023',
+                actaLicenseLine: 'Licencia de Funcionamiento 06077 de 2023',
+                actaSecretariatLine: 'Secretaría de Educación Distrital.',
+                actaJurisdictionType: 'Distrito',
+                actaSignatoriesIntro: 'Director y la Secretaria General del Instituto de Educación para el Desarrollo Humano, de la Fundación Educativa Técnica de la Costa FUNETEC, aprobado a través de la licencia de funcionamiento 06077 del 2023',
+                actaDirectorTitle: 'el director general',
+                actaSecretaryTitle: 'secretaria general',
+                actaFooterAddress: 'Dirección: Calle 47 No 18-24 Barranquilla-Atlántico.',
+                actaFooterPhone: 'Teléfono: 3016455592-3046781679',
+                actaFooterEmail: 'E-mail: coordinacionacademicafunetec01@gmail.com',
+                defaultGivenCity: 'Barranquilla, atlántico',
+                defaultCourse: 'Auxiliar Administrativo',
+                defaultRegistry: '05396 del 22 de julio del 2025',
+                defaultHours: '1300',
+                defaultSigns: {
+                    sign1Name: 'ELIGIO RAFAEL BARROS CAICEDO',
+                    sign1Role: 'Rector',
+                    sign2Name: 'NEDYS FERNANDEZ',
+                    sign2Role: 'Coordinadora académica',
+                    sign3Name: 'KELLY PATRICIA REYES UTRIA',
+                    sign3Role: 'Secretaria general'
+                },
+                logoUrl: LOGO_FUNETEC_URL,
+                watermarkUrl: WATERMARK_URL_DIRECT
+            },
+            FUNSODER: {
+                shortName: 'FUNSODER',
+                nit: 'NIT: 900462773-1',
+                fullNameDiploma: 'FUNDACION SOCIAL DE EMPRENDIMIENTO REGIONAL',
+                fullNameActa: 'FUNDACIÓN SOCIAL DE EMPRENDIMIENTO REGIONAL',
+                showFullNameInDiploma: false,
+                approvalLine1: 'Aprobado por la secretaria de educación del municipio de malambo según',
+                approvalLine2: 'Licencia de funcionamiento 1166 del 14 agosto 2025',
+                actaLicenseLine: 'Licencia de funcionamiento 1166 del 14 agosto 2025',
+                actaSecretariatLine: 'Secretaria de educación del municipio de malambo',
+                actaJurisdictionType: 'Municipio',
+                actaSignatoriesIntro: 'Rectora y el Secretario General de la Fundación Social de Emprendimiento Regional FUNSODER, aprobado a través de la licencia de funcionamiento 1166 del 14 agosto 2025 de la Secretaria de educación del municipio de malambo',
+                actaDirectorTitle: 'la rectora',
+                actaSecretaryTitle: 'secretario general',
+                actaFooterAddress: 'Dirección carrera 26b 17b-5 barrio el concord',
+                actaFooterPhone: 'Teléfono: 3242354774',
+                actaFooterEmail: 'Email: funsoder@gmail.com',
+                defaultGivenCity: 'Malambo, Atlántico',
+                defaultCourse: 'Cocina Nacional e Internacional',
+                defaultRegistry: '6355 del 14 de Agosto del 2025.',
+                defaultHours: '1800',
+                defaultSigns: {
+                    sign1Name: 'YANETH ESTER FLORIAN CARRILLO',
+                    sign1Role: 'Rectora',
+                    sign2Name: 'NEDYS FERNANDEZ',
+                    sign2Role: 'Coordinadora académica',
+                    sign3Name: 'JORGE MERCADO CASTILLA',
+                    sign3Role: 'Secretario general'
+                },
+                logoUrl: LOGO_FUNSODER_URL,
+                watermarkUrl: WATERMARK_FUNSODER_URL
+            }
+        };
+
+        const PROGRAMS_CATALOG = [
+            { name: 'Auxiliar En Recursos Humanos', registry: '06574-1', registryDate: 'del 14 de noviembre de 2023', hours: '1216' },
+            { name: 'Auxiliar En Educación para la Primera Infancia', registry: '06574-2', registryDate: 'del 14 de noviembre de 2023', hours: '1016' },
+            { name: 'Auxiliar Contable y Financiero', registry: '06574-3', registryDate: 'del 14 de noviembre de 2023', hours: '1216' },
+            { name: 'Auxiliar Administrativo', registry: '05396', registryDate: 'del 22 de julio del 2025', hours: '1300' },
+            { name: 'Auxiliar Administrativo en Salud', registry: '04755', registryDate: 'del 5 de noviembre de 2026', hours: '1850' },
+            { name: 'Auxiliar Salud Pública', registry: '04755', registryDate: 'del 5 de noviembre de 2026', hours: '1850' },
+            { name: 'Auxiliar en Servicios Farmacéuticos', registry: '04755', registryDate: 'del 5 de noviembre de 2026', hours: '1850' },
+            { name: 'Auxiliar en Enfermería', registry: '04755', registryDate: 'del 5 de noviembre de 2026', hours: '1850' },
+            { name: 'Cosmetología y Estética Integral', registry: '04755', registryDate: 'del 5 de noviembre de 2026', hours: '1300' }
+        ];
+
+        const PROGRAMS_CATALOG_FUNSODER = [
+            { name: 'Cocina Nacional e Internacional', registry: '6355', registryDate: 'del 14 de Agosto del 2025.', hours: '1800' },
+            { name: 'Atención a la Primera Infancia', registry: '6372', registryDate: 'del 14 de Agosto del 2025.', hours: '1800' },
+            { name: 'Auxiliar de Oficina', registry: '1312', registryDate: 'del 14 de Agosto del 2025.', hours: '1800' },
+            { name: 'Recurso Humano', registry: '1342', registryDate: 'del 14 de Agosto del 2025.', hours: '1800' },
+            { name: 'Estilista Integral en Peluquería', registry: '6373', registryDate: 'del 14 de Agosto del 2025.', hours: '1800' },
+            { name: 'Operador de Montacargas', registry: '8492', registryDate: 'del 14 de Agosto del 2025.', hours: '1800' },
+            { name: 'Vigilancia y Seguridad Privada', registry: '6223', registryDate: 'del 14 de Agosto del 2025.', hours: '1800' },
+            { name: 'Belleza', registry: '0651-', registryDate: 'del 14 de Agosto del 2025.', hours: '1800' },
+            { name: 'Supervisor de Mantenimiento de Motos', registry: '8216', registryDate: 'del 14 de Agosto del 2025.', hours: '1800' },
+            { name: 'Auxiliar de Mecánica Automotriz', registry: '8612', registryDate: 'del 14 de Agosto del 2025.', hours: '1800' },
+            { name: 'Auxiliar de Bodega', registry: '1215', registryDate: 'del 14 de Agosto del 2025.', hours: '1800' },
+            { name: 'Auxiliar Administrativo', registry: '1341', registryDate: 'del 14 de Agosto del 2025.', hours: '1800' }
+        ];
+
+        function getTodayParts() {
+            const today = new Date();
+            return {
+                day: String(today.getDate()),
+                month: SPANISH_MONTHS[today.getMonth()],
+                year: String(today.getFullYear())
+            };
+        }
+
+        const initialDate = getTodayParts();
+
+        const state = {
+            institution: 'FUNETEC',
+            name: 'Luis Fernando Martínez Orozco', idType: 'CC', id: '', course: 'Auxiliar Administrativo', hours: '1300',
+            day: initialDate.day, month: initialDate.month, year: initialDate.year,
+            programRegistry: '05396 del 22 de julio del 2025', expCity: 'Barranquilla', givenCity: 'Barranquilla, atlántico', book: '', actaNumber: '', folio: '',
+            activeView: 'diploma',
+            watermarkMode: 'grid', watermarkOpacity: 25, watermarkProcessedSrc: WATERMARK_URL_DIRECT,
+            sign1Name: 'ELIGIO RAFAEL BARROS CAICEDO', sign1Role: 'Rector', sign1Size: 100, sign1X: 0, sign1Y: 0, sign1Image: '',
+            sign2Name: 'NEDYS FERNANDEZ', sign2Role: 'Coordinadora académica', sign2Size: 100, sign2X: 0, sign2Y: 0, sign2Image: '',
+            sign3Name: 'KELLY PATRICIA REYES UTRIA', sign3Role: 'Secretaria general', sign3Size: 100, sign3X: 0, sign3Y: 0, sign3Image: ''
+        };
+
+        let batchRecords = [];
+        let currentBatchIndex = 0;
+        let eventsBound = false;
+
+        // ==========================================
+        // UTILIDADES DE INTERFAZ, CATÁLOGOS Y IMÁGENES
+        // ==========================================
+        function getActiveProgramsCatalog() {
+            return state.institution === 'FUNSODER' ? PROGRAMS_CATALOG_FUNSODER : PROGRAMS_CATALOG;
+        }
+
+        function renderCourseOptions(selectedCourse) {
+            const selectEl = document.getElementById('inputCourse');
+            if (!selectEl) return;
+            const catalog = getActiveProgramsCatalog();
+            selectEl.innerHTML = catalog.map(p => {
+                const isSelected = normalizeForMatch(p.name) === normalizeForMatch(selectedCourse) ? 'selected' : '';
+                return `<option value="${p.name}" data-registry="${p.registry}" data-registry-date="${p.registryDate}" data-hours="${p.hours}" ${isSelected}>${p.name}</option>`;
+            }).join('');
+        }
+
+        function toTitleCase(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/([^\s]+)/g, word => {
+                    return word.charAt(0).toLocaleUpperCase('es-CO') + word.slice(1).toLocaleLowerCase('es-CO');
+                })
+                .replace(/\bD\.c(\.?)/gi, 'D.C$1');
+        }
+
+        function normalizeForMatch(str) {
+            return String(str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9\s-]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function updateRegistryCodePreservingDate(newCode, explicitDate) {
+            if (!newCode) return;
+            if (explicitDate) {
+                state.programRegistry = `${newCode} ${explicitDate}`;
+                return;
+            }
+            const current = String(state.programRegistry || '').trim();
+            const match = current.match(/^[^\s]+(.*)$/);
+            if (match && match[1] && match[1].trim().length > 0) {
+                state.programRegistry = `${newCode}${match[1]}`;
+            } else {
+                const fallbackDate = state.institution === 'FUNSODER' ? 'del 14 de Agosto del 2025.' : 'del 22 de julio del 2025';
+                state.programRegistry = `${newCode} ${fallbackDate}`;
+            }
+        }
+
+        function setLoadingProgress(showBar, title, text, current = 0, total = 0) {
+            const titleEl = document.getElementById('loadingTitle');
+            const textEl = document.getElementById('loadingText');
+            const containerEl = document.getElementById('loadingProgressContainer');
+            const barEl = document.getElementById('loadingProgressBar');
+            const countEl = document.getElementById('loadingProgressCount');
+
+            if (titleEl) titleEl.textContent = title || 'Procesando...';
+            if (textEl) textEl.textContent = text || '';
+            if (containerEl) {
+                if (showBar && total > 0) {
+                    containerEl.classList.remove('hidden');
+                    const pct = Math.min(100, Math.round((current / total) * 100));
+                    if (barEl) barEl.style.width = `${pct}%`;
+                    if (countEl) countEl.textContent = `${current} / ${total}`;
+                } else {
+                    containerEl.classList.add('hidden');
+                }
+            }
+        }
+
+        window.showNotice = function(message) {
+            return new Promise(resolve => {
+                const modal = document.getElementById('customModal');
+                const msgEl = document.getElementById('customModalMessage');
+                const btnsEl = document.getElementById('customModalButtons');
+                if (!modal || !msgEl || !btnsEl) {
+                    resolve();
+                    return;
+                }
+                msgEl.textContent = message;
+                btnsEl.innerHTML = '';
+                const okBtn = document.createElement('button');
+                okBtn.type = 'button';
+                okBtn.className = 'px-5 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-lg shadow transition-colors';
+                okBtn.textContent = 'Entendido';
+                okBtn.onclick = () => {
+                    modal.classList.add('hidden');
+                    resolve();
+                };
+                btnsEl.appendChild(okBtn);
+                modal.classList.remove('hidden');
+            });
+        };
+
+        window.toggleSidebar = function() {
+            const sidebar = document.getElementById('sidebar');
+            const iconCollapse = document.getElementById('iconCollapse');
+            const iconExpand = document.getElementById('iconExpand');
+            const textToggle = document.getElementById('textToggleSidebar');
+            if (!sidebar) return;
+
+            const isHidden = sidebar.classList.toggle('hidden');
+            if (iconCollapse) iconCollapse.classList.toggle('hidden', isHidden);
+            if (iconExpand) iconExpand.classList.toggle('hidden', !isHidden);
+            if (textToggle) textToggle.textContent = isHidden ? 'Mostrar Panel' : 'Ocultar Panel';
+            window.scaleDocument();
+        };
+
+        window.scaleDocument = function() {
+            const wrapper = document.getElementById('previewWrapper');
+            const scaleWrapper = document.getElementById('documentScaleWrapper');
+            if (!wrapper || !scaleWrapper) return;
+
+            const availW = Math.max(200, wrapper.clientWidth - 48);
+            const availH = Math.max(200, wrapper.clientHeight - 104);
+            const scale = Math.min(availW / 794, availH / 1123, 1);
+            scaleWrapper.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(4)})`;
+        };
+
+        window.setTodayDate = function() {
+            const today = getTodayParts();
+            state.day = today.day;
+            state.month = today.month;
+            state.year = today.year;
+            updateDisplay();
+        };
+
+        window.resetStudentForm = function() {
+            const today = getTodayParts();
+            state.name = '';
+            state.idType = 'CC';
+            state.id = '';
+            state.book = '';
+            state.actaNumber = '';
+            state.folio = '';
+            state.day = today.day;
+            state.month = today.month;
+            state.year = today.year;
+            updateDisplay();
+            const nameInput = document.getElementById('inputName');
+            if (nameInput) nameInput.focus();
+        };
+
+        window.setActiveView = function(view) {
+            state.activeView = view === 'acta' ? 'acta' : 'diploma';
+            const docEl = document.getElementById('documentContainer');
+            const actaEl = document.getElementById('actaContainer');
+            const btnDiploma = document.getElementById('btnViewDiploma');
+            const btnActa = document.getElementById('btnViewActa');
+
+            const isActa = state.activeView === 'acta';
+            if (docEl) docEl.classList.toggle('hidden', isActa);
+            if (actaEl) actaEl.classList.toggle('hidden', !isActa);
+
+            if (btnDiploma && btnActa) {
+                btnDiploma.className = isActa
+                    ? 'px-3 py-1.5 rounded-md text-xs font-bold text-gray-700 hover:bg-gray-100 transition-colors'
+                    : 'px-3 py-1.5 rounded-md text-xs font-bold bg-red-600 text-white transition-colors';
+                btnActa.className = isActa
+                    ? 'px-3 py-1.5 rounded-md text-xs font-bold bg-red-600 text-white transition-colors'
+                    : 'px-3 py-1.5 rounded-md text-xs font-bold text-gray-700 hover:bg-gray-100 transition-colors';
+            }
+
+            updateDisplay();
+            window.scaleDocument();
+        };
+
+        function preloadImageAsDataURL(url) {
+            return new Promise(resolve => {
+                if (!url) {
+                    resolve(null);
+                    return;
+                }
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    try {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = img.naturalWidth || img.width;
+                        canvas.height = img.naturalHeight || img.height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0);
+                        resolve(canvas.toDataURL('image/png'));
+                    } catch (e) {
+                        resolve(null);
+                    }
+                };
+                img.onerror = () => resolve(null);
+                img.src = url;
+            });
+        }
+
+        window.initWatermark = async function() {
+            const cfg = INSTITUTIONS_CONFIG[state.institution] || INSTITUTIONS_CONFIG.FUNETEC;
+            const wmUrl = cfg.watermarkUrl || WATERMARK_URL_DIRECT;
+            state.watermarkProcessedSrc = wmUrl;
+            const dataUrl = await preloadImageAsDataURL(wmUrl);
+            if (dataUrl) {
+                state.watermarkProcessedSrc = dataUrl;
+            }
+            window.renderWatermark();
+        };
+
+        window.renderWatermark = function() {
+            const container = document.getElementById('watermarkContainer');
+            const opacityLabel = document.getElementById('watermarkOpacityValue');
+            if (opacityLabel) opacityLabel.textContent = `${state.watermarkOpacity}%`;
+            if (!container) return;
+
+            const cfg = INSTITUTIONS_CONFIG[state.institution] || INSTITUTIONS_CONFIG.FUNETEC;
+            const opacity = Math.max(0.01, Math.min(1, (Number(state.watermarkOpacity) || 25) / 100));
+            const src = state.watermarkProcessedSrc || cfg.watermarkUrl || WATERMARK_URL_DIRECT;
+
+            if (state.watermarkMode === 'full') {
+                container.innerHTML = `<div class="w-full h-full flex items-center justify-center" style="opacity: ${opacity};">
+                    <img src="${src}" alt="" class="w-full h-full object-contain" crossorigin="anonymous" />
+                </div>`;
+            } else {
+                let tiles = '';
+                for (let i = 0; i < 70; i++) {
+                    tiles += `<div class="flex items-center justify-center p-2">
+                        <img src="${src}" alt="" style="width: 68px; height: auto;" class="object-contain" crossorigin="anonymous" />
+                    </div>`;
+                }
+                container.innerHTML = `<div class="w-full h-full grid grid-cols-7" style="grid-template-rows: repeat(10, minmax(0, 1fr)); opacity: ${opacity};">${tiles}</div>`;
+            }
+        };
+
+        window.initRibbon = async function() {
+            const cfg = INSTITUTIONS_CONFIG[state.institution] || INSTITUTIONS_CONFIG.FUNETEC;
+            const ribbonImg = document.getElementById('ribbonImg');
+            if (ribbonImg) {
+                const dataUrl = await preloadImageAsDataURL(RIBBON_URL_DIRECT);
+                if (dataUrl) ribbonImg.src = dataUrl;
+            }
+
+            const targetLogoUrl = cfg.logoUrl || LOGO_FUNETEC_URL;
+            const mainLogoImg = document.getElementById('mainLogoImg');
+            const actaMainLogoImg = document.getElementById('actaMainLogoImg');
+            const actaWatermarkLogo = document.getElementById('actaWatermarkLogo');
+
+            if (mainLogoImg) mainLogoImg.src = targetLogoUrl;
+            if (actaMainLogoImg) actaMainLogoImg.src = targetLogoUrl;
+            if (actaWatermarkLogo) actaWatermarkLogo.src = targetLogoUrl;
+
+            const logoDataUrl = await preloadImageAsDataURL(targetLogoUrl);
+            if (logoDataUrl) {
+                if (mainLogoImg) mainLogoImg.src = logoDataUrl;
+                if (actaMainLogoImg) actaMainLogoImg.src = logoDataUrl;
+                if (actaWatermarkLogo) actaWatermarkLogo.src = logoDataUrl;
+            }
+        };
+
+        // ==========================================
+        // PERSISTENCIA DE FIRMAS EN LA NUBE (FIREBASE)
+        // ==========================================
+        function applyInstitutionDefaultSignatures(instKey) {
+            const cfg = INSTITUTIONS_CONFIG[instKey] || INSTITUTIONS_CONFIG.FUNETEC;
+            const defs = cfg.defaultSigns;
+            state.sign1Name = defs.sign1Name;
+            state.sign1Role = defs.sign1Role;
+            state.sign2Name = defs.sign2Name;
+            state.sign2Role = defs.sign2Role;
+            state.sign3Name = defs.sign3Name;
+            state.sign3Role = defs.sign3Role;
+            [1, 2, 3].forEach(n => {
+                state[`sign${n}Image`] = '';
+                state[`sign${n}Size`] = 100;
+                state[`sign${n}X`] = 0;
+                state[`sign${n}Y`] = 0;
+            });
+        }
+
+        function loadSignaturesFromStorage() {
+            applyInstitutionDefaultSignatures(state.institution);
+            const cached = signaturesMemoryCache[state.institution];
+            if (!cached || typeof cached !== 'object') return;
+            [1, 2, 3].forEach(n => {
+                ['Name', 'Role', 'Size', 'X', 'Y', 'Image'].forEach(prop => {
+                    const key = `sign${n}${prop}`;
+                    if (cached[key] !== undefined && cached[key] !== null) {
+                        state[key] = cached[key];
+                    }
+                });
+            });
+        }
+
+        function saveSignaturesToStorage() {
+            const payload = {};
+            [1, 2, 3].forEach(n => {
+                ['Name', 'Role', 'Size', 'X', 'Y', 'Image'].forEach(prop => {
+                    const key = `sign${n}${prop}`;
+                    payload[key] = state[key];
+                });
+            });
+            signaturesMemoryCache[state.institution] = payload;
+            if (typeof window.saveCloudSignatures === 'function') {
+                window.saveCloudSignatures(state.institution, payload);
+            }
+        }
+
+        window.applyRemoteSignaturesData = function(instKey, remoteData) {
+            if (!remoteData || typeof remoteData !== 'object') return;
+            signaturesMemoryCache[instKey] = { ...remoteData };
+
+            if (state.institution === instKey) {
+                [1, 2, 3].forEach(n => {
+                    ['Name', 'Role', 'Size', 'X', 'Y', 'Image'].forEach(prop => {
+                        const key = `sign${n}${prop}`;
+                        if (remoteData[key] !== undefined && remoteData[key] !== null) {
+                            state[key] = remoteData[key];
+                        }
+                    });
+                    renderSignatureImage(n);
+                });
+                updateDisplay();
+            }
+        };
+
+        function renderSignatureImage(n) {
+            const container = document.getElementById(`sign${n}ImageContainer`);
+            const actaContainer = document.getElementById(`actaSign${n}ImageContainer`);
+            const statusEl = document.getElementById(`sign${n}SavedStatus`);
+            const clearBtn = document.getElementById(`clearSign${n}Btn`);
+
+            const imgSrc = state[`sign${n}Image`];
+            const defaultMarkup = state.institution === 'FUNSODER' ? '' : (defaultSignatureSVGs[n] || '');
+            const htmlContent = imgSrc
+                ? `<img src="${imgSrc}" alt="Firma ${n}" style="max-width: 100%; height: 100%; object-fit: contain; object-position: bottom;" class="mb-0 relative z-10" />`
+                : defaultMarkup;
+
+            if (container) container.innerHTML = htmlContent;
+            if (actaContainer) actaContainer.innerHTML = htmlContent;
+
+            if (imgSrc) {
+                if (statusEl) statusEl.classList.remove('hidden');
+                if (clearBtn) clearBtn.classList.remove('hidden');
+            } else {
+                if (statusEl) statusEl.classList.add('hidden');
+                if (clearBtn) clearBtn.classList.add('hidden');
+            }
+        }
+
+        window.clearSignatureImage = function(n) {
+            state[`sign${n}Image`] = '';
+            const input = document.getElementById(`uploadSign${n}`);
+            if (input) input.value = '';
+            renderSignatureImage(n);
+            saveSignaturesToStorage();
+            updateDisplay();
+        };
+
+        function handleSignatureUpload(n, event) {
+            const file = event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        const maxWidth = 800;
+                        let w = img.naturalWidth || img.width;
+                        let h = img.naturalHeight || img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        state[`sign${n}Image`] = canvas.toDataURL('image/png');
+                    } catch (e) {
+                        state[`sign${n}Image`] = reader.result;
+                    }
+                    renderSignatureImage(n);
+                    saveSignaturesToStorage();
+                    updateDisplay();
+                };
+                img.onerror = () => {
+                    state[`sign${n}Image`] = reader.result;
+                    renderSignatureImage(n);
+                    saveSignaturesToStorage();
+                    updateDisplay();
+                };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==========================================
+        // AJUSTE AUTOMÁTICO DE TEXTO Y RENDERIZADO
+        // ==========================================
+        function fitTextInBox(textEl, boxEl, maxFontSize, minFontSize) {
+            if (!textEl || !boxEl) return;
+            if (boxEl.clientWidth === 0 || boxEl.clientHeight === 0) return;
+
+            let size = maxFontSize;
+            textEl.style.fontSize = `${size}px`;
+
+            const maxH = boxEl.clientHeight + 4;
+            const maxW = boxEl.clientWidth;
+
+            while (size > minFontSize && (textEl.scrollHeight > maxH || textEl.scrollWidth > maxW)) {
+                size -= 1;
+                textEl.style.fontSize = `${size}px`;
+            }
+        }
+
+        function updateActaDisplay() {
+            const setText = (id, value) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = value;
+            };
+
+            const shortIdMap = { 'CC': 'C.C.', 'TI': 'T.I.', 'PPT': 'P.P.T.', 'NIT': 'NIT' };
+            const fallbackCity = state.institution === 'FUNSODER' ? 'Malambo' : 'Barranquilla';
+            const rawCity = (state.givenCity || fallbackCity).split(',')[0].trim() || fallbackCity;
+            const cityClean = rawCity.charAt(0).toUpperCase() + rawCity.slice(1);
+
+            setText('actaBook', state.book || '___');
+            setText('actaNumber', state.actaNumber || '___');
+            setText('actaFolio', state.folio || '___');
+
+            setText('actaCity1', cityClean);
+            setText('actaCity2', cityClean);
+            setText('actaDay1', state.day || '');
+            setText('actaDay2', state.day || '');
+            setText('actaMonth1', state.month || '');
+            setText('actaMonth2', state.month || '');
+            setText('actaYear1', state.year || '');
+            setText('actaYear2', state.year || '');
+
+            setText('actaCourse1', state.course || '');
+            setText('actaCourse2', state.course || '');
+            setText('actaRegistry', state.programRegistry || '');
+
+            setText('actaStudentName', state.name || '');
+            setText('actaIdShortType', shortIdMap[state.idType] || state.idType || 'C.C.');
+            setText('actaIdNumber', state.id || '');
+            setText('actaExpCity', state.expCity || 'Barranquilla');
+
+            setText('actaDirectorText', state.sign1Name || '');
+            setText('actaSecretaryText', state.sign3Name || '');
+
+            const directorRole = state.institution === 'FUNSODER'
+                ? 'Rectora'
+                : ((state.sign1Role && state.sign1Role.trim().toLowerCase() === 'rector')
+                    ? 'Director General'
+                    : (state.sign1Role || 'Director General'));
+            const secretaryRole = state.institution === 'FUNSODER'
+                ? 'Secretario General'
+                : (state.sign3Role || 'Secretaria General');
+
+            setText('actaSign1Name', state.sign1Name || '');
+            setText('actaSign1Role', directorRole);
+            setText('actaSign2Name', state.sign2Name || '');
+            setText('actaSign2Role', state.sign2Role || 'Coordinadora Académica');
+            setText('actaSign3Name', state.sign3Name || '');
+            setText('actaSign3Role', secretaryRole);
+        }
+
+        function updateDisplay() {
+            const fields = ['Name', 'IdType', 'Id', 'Course', 'Hours', 'Day', 'Month', 'Year', 'Sign1Name', 'Sign1Role', 'Sign2Name', 'Sign2Role', 'Sign3Name', 'Sign3Role', 'ProgramRegistry', 'ExpCity', 'GivenCity', 'Book', 'ActaNumber', 'Folio'];
+            fields.forEach(f => {
+                const k = f.charAt(0).toLowerCase() + f.slice(1);
+                const displayEl = document.getElementById('display' + f);
+                const inputEl = document.getElementById('input' + f);
+                if (displayEl) displayEl.textContent = state[k] || (k === 'book' || k === 'folio' || k === 'actaNumber' ? '___' : '');
+                if (inputEl && inputEl.value !== state[k]) inputEl.value = state[k];
+            });
+
+            const idMap = { 'CC': 'cédula de ciudadanía', 'TI': 'tarjeta de identidad', 'PPT': 'permiso por protección temporal', 'NIT': 'NIT' };
+            const idTextEl = document.getElementById('displayIdText');
+            if (idTextEl) idTextEl.textContent = idMap[state.idType] || state.idType;
+
+            const shortCodeEl = document.getElementById('displayIdShortCode');
+            if (shortCodeEl) shortCodeEl.textContent = String(state.idType || 'CC').toUpperCase();
+            const idFunsoderEl = document.getElementById('displayIdFunsoder');
+            if (idFunsoderEl) idFunsoderEl.textContent = state.id || '';
+            const expFunsoderEl = document.getElementById('displayExpCityFunsoder');
+            if (expFunsoderEl) expFunsoderEl.textContent = state.expCity || '';
+
+            const courseEl = document.getElementById('displayCourse');
+            const courseBox = document.getElementById('courseContainer');
+            if (courseEl && courseBox) {
+                fitTextInBox(courseEl, courseBox, 44, 16);
+            }
+
+            const nameEl = document.getElementById('displayName');
+            const nameBox = document.getElementById('nameContainer');
+            if (nameEl && nameBox) {
+                fitTextInBox(nameEl, nameBox, 48, 18);
+            }
+
+            [1, 2, 3].forEach(n => {
+                [`sign${n}ImageContainer`, `actaSign${n}ImageContainer`].forEach(cid => {
+                    const container = document.getElementById(cid);
+                    const el = container ? container.firstElementChild : null;
+                    if (el) {
+                        el.style.transformOrigin = 'bottom center';
+                        el.style.transform = `translate(${state[`sign${n}X`]}px, ${state[`sign${n}Y`]}px) scale(${state[`sign${n}Size`] / 100})`;
+                    }
+                });
+                ['Size', 'X', 'Y'].forEach(p => {
+                    const sliderEl = document.getElementById(`inputSign${n}${p}`);
+                    if (sliderEl) sliderEl.value = state[`sign${n}${p}`];
+                });
+            });
+
+            updateActaDisplay();
+
+            const wmModeEl = document.getElementById('inputWatermarkMode');
+            if (wmModeEl) wmModeEl.value = state.watermarkMode || 'grid';
+            const wmOpEl = document.getElementById('inputWatermarkOpacity');
+            if (wmOpEl) wmOpEl.value = state.watermarkOpacity ?? 25;
+            window.renderWatermark();
+        }
+
+        function bindFormEvents() {
+            if (eventsBound) return;
+            eventsBound = true;
+
+            const nameInput = document.getElementById('inputName');
+            if (nameInput) {
+                nameInput.addEventListener('input', e => {
+                    const start = e.target.selectionStart;
+                    const end = e.target.selectionEnd;
+                    const formatted = toTitleCase(e.target.value);
+                    state.name = formatted;
+                    if (e.target.value !== formatted) {
+                        e.target.value = formatted;
+                        try { e.target.setSelectionRange(start, end); } catch (_) {}
+                    }
+                    updateDisplay();
+                });
+            }
+
+            const courseSelect = document.getElementById('inputCourse');
+            if (courseSelect) {
+                courseSelect.addEventListener('change', e => {
+                    const opt = e.target.options[e.target.selectedIndex];
+                    state.course = e.target.value;
+                    if (opt) {
+                        const reg = opt.getAttribute('data-registry');
+                        const regDate = opt.getAttribute('data-registry-date');
+                        const hrs = opt.getAttribute('data-hours');
+                        if (reg) updateRegistryCodePreservingDate(reg, regDate);
+                        if (hrs) state.hours = hrs;
+                    }
+                    updateDisplay();
+                });
+            }
+
+            const simpleFields = [
+                'IdType', 'Id', 'ProgramRegistry', 'ExpCity', 'GivenCity',
+                'Hours', 'Day', 'Month', 'Year', 'Book', 'ActaNumber', 'Folio'
+            ];
+            simpleFields.forEach(f => {
+                const el = document.getElementById('input' + f);
+                const key = f.charAt(0).toLowerCase() + f.slice(1);
+                if (el) {
+                    const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+                    el.addEventListener(evt, e => {
+                        state[key] = e.target.value;
+                        updateDisplay();
+                    });
+                }
+            });
+
+            const wmModeEl = document.getElementById('inputWatermarkMode');
+            if (wmModeEl) {
+                wmModeEl.addEventListener('change', e => {
+                    state.watermarkMode = e.target.value;
+                    window.renderWatermark();
+                });
+            }
+            const wmOpEl = document.getElementById('inputWatermarkOpacity');
+            if (wmOpEl) {
+                wmOpEl.addEventListener('input', e => {
+                    state.watermarkOpacity = Number(e.target.value) || 25;
+                    window.renderWatermark();
+                });
+            }
+
+            [1, 2, 3].forEach(n => {
+                ['Name', 'Role', 'Size', 'X', 'Y'].forEach(prop => {
+                    const el = document.getElementById(`inputSign${n}${prop}`);
+                    const key = `sign${n}${prop}`;
+                    if (el) {
+                        el.addEventListener('input', e => {
+                            state[key] = (prop === 'Size' || prop === 'X' || prop === 'Y') ? Number(e.target.value) : e.target.value;
+                            saveSignaturesToStorage();
+                            updateDisplay();
+                        });
+                    }
+                });
+
+                const uploadEl = document.getElementById(`uploadSign${n}`);
+                if (uploadEl) {
+                    uploadEl.addEventListener('change', e => handleSignatureUpload(n, e));
+                }
+            });
+        }
+
+        // ==========================================
+        // CARGA MASIVA DESDE EXCEL
+        // ==========================================
+        function normalizeIdType(raw) {
+            const cleaned = normalizeForMatch(raw).replace(/[\s.-]/g, '');
+            if (!cleaned) return 'CC';
+            if (cleaned === 'cc' || cleaned.includes('cedula') || cleaned.includes('ciudadania')) return 'CC';
+            if (cleaned === 'ti' || cleaned.includes('tarjeta') || cleaned.includes('identidad')) return 'TI';
+            if (cleaned === 'ppt' || cleaned.includes('permiso') || cleaned.includes('proteccion') || cleaned.includes('temporal')) return 'PPT';
+            if (cleaned === 'nit') return 'NIT';
+            return null;
+        }
+
+        function matchProgramFromExcel(raw) {
+            if (!raw) return null;
+            const norm = normalizeForMatch(raw)
+                .replace(/^tecnico laboral en tecnico laboral por competencias? en\s+/, '')
+                .replace(/^tecnico laboral por competencias? en\s+/, '')
+                .replace(/^tecnico laboral en\s+/, '')
+                .replace(/^por competencias? en\s+/, '')
+                .replace(/^en\s+/, '')
+                .trim();
+
+            const catalog = getActiveProgramsCatalog();
+            for (const prog of catalog) {
+                const progNorm = normalizeForMatch(prog.name);
+                const progNoConnector = progNorm.replace(/\ben\b/g, '').replace(/\s+/g, ' ').trim();
+                const normNoConnector = norm.replace(/\ben\b/g, '').replace(/\s+/g, ' ').trim();
+                if (norm === progNorm || normNoConnector === progNoConnector || norm === normalizeForMatch(prog.registry)) {
+                    return prog;
+                }
+            }
+            return null;
+        }
+
+        window.downloadExcelTemplate = function() {
+            try {
+                const wb = window.XLSX.utils.book_new();
+                const catalog = getActiveProgramsCatalog();
+
+                const sampleRows = [
+                    {
+                        NOMBRE_COMPLETO: 'Maria Fernanda Lopez Perez',
+                        TIPO_DOC: 'CC',
+                        NUMERO_DOC: '1007117953',
+                        CIUDAD_EXPEDICION: state.expCity || 'Barranquilla',
+                        PROGRAMA: catalog[0] ? catalog[0].name : state.course
+                    },
+                    {
+                        NOMBRE_COMPLETO: 'Carlos Andres Gomez Ruiz',
+                        TIPO_DOC: 'TI',
+                        NUMERO_DOC: '1045678912',
+                        CIUDAD_EXPEDICION: 'Soledad',
+                        PROGRAMA: catalog[1] ? catalog[1].name : state.course
+                    },
+                    {
+                        NOMBRE_COMPLETO: 'Luis Miguel Hernandez',
+                        TIPO_DOC: 'PPT',
+                        NUMERO_DOC: '5489621',
+                        CIUDAD_EXPEDICION: state.expCity || 'Barranquilla',
+                        PROGRAMA: catalog[2] ? catalog[2].name : state.course
+                    }
+                ];
+
+                const wsStudents = window.XLSX.utils.json_to_sheet(sampleRows, {
+                    header: ['NOMBRE_COMPLETO', 'TIPO_DOC', 'NUMERO_DOC', 'CIUDAD_EXPEDICION', 'PROGRAMA']
+                });
+                wsStudents['!cols'] = [
+                    { wch: 34 },
+                    { wch: 12 },
+                    { wch: 18 },
+                    { wch: 22 },
+                    { wch: 44 }
+                ];
+                window.XLSX.utils.book_append_sheet(wb, wsStudents, 'Estudiantes');
+
+                const refRows = catalog.map(p => ({
+                    PROGRAMA_VALIDO: p.name,
+                    REGISTRO: p.registry,
+                    HORAS: Number(p.hours)
+                }));
+                const wsPrograms = window.XLSX.utils.json_to_sheet(refRows);
+                wsPrograms['!cols'] = [{ wch: 46 }, { wch: 14 }, { wch: 10 }];
+                window.XLSX.utils.book_append_sheet(wb, wsPrograms, 'Programas_Validos');
+
+                window.XLSX.writeFile(wb, `PLANTILLA_CERTIFICADOS_${state.institution}.xlsx`);
+            } catch (error) {
+                console.error('Error generando plantilla Excel:', error);
+                window.showNotice('No se pudo generar la plantilla de Excel.');
+            }
+        };
+
+        function getExcelCell(row, aliases) {
+            const keys = Object.keys(row);
+            for (const key of keys) {
+                const normKey = normalizeForMatch(key).replace(/[\s_-]/g, '');
+                for (const alias of aliases) {
+                    if (normKey === alias) {
+                        const val = row[key];
+                        return val === undefined || val === null ? '' : String(val).trim();
+                    }
+                }
+            }
+            return '';
+        }
+
+        function handleExcelUpload(event) {
+            const file = event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async e => {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const wb = window.XLSX.read(data, { type: 'array' });
+                    const firstSheetName = wb.SheetNames[0];
+                    const ws = wb.Sheets[firstSheetName];
+                    const rows = window.XLSX.utils.sheet_to_json(ws, { defval: '' });
+
+                    if (!rows.length) {
+                        await window.showNotice('El archivo Excel está vacío.');
+                        return;
+                    }
+
+                    const parsed = [];
+                    const warnings = [];
+
+                    rows.forEach((row, idx) => {
+                        const rowNum = idx + 2;
+                        const rawName = getExcelCell(row, ['nombrecompleto', 'nombre', 'estudiante', 'nombresyapellidos', 'nombres']);
+                        const rawType = getExcelCell(row, ['tipodoc', 'tipodocumento', 'tipo', 'tipoid', 'documento']);
+                        const rawId = getExcelCell(row, ['numerodoc', 'numerodocumento', 'numero', 'cedula', 'identificacion', 'id', 'numdoc']);
+                        const rawCity = getExcelCell(row, ['ciudadexpedicion', 'expedidaen', 'ciudad', 'ciudadexp', 'lugarexpedicion']);
+                        const rawProg = getExcelCell(row, ['programa', 'curso', 'carrera', 'nombredelcurso', 'nombreprograma']);
+                        const rawBook = getExcelCell(row, ['libro', 'libron']);
+                        const rawActa = getExcelCell(row, ['acta', 'actan', 'actadegrado']);
+                        const rawFolio = getExcelCell(row, ['folio', 'folion']);
+
+                        if (!rawName && !rawId) return;
+
+                        if (!rawName || !rawId) {
+                            warnings.push(`Fila ${rowNum}: Falta nombre o número de documento (omitida).`);
+                            return;
+                        }
+
+                        const idType = normalizeIdType(rawType);
+                        if (!idType) {
+                            warnings.push(`Fila ${rowNum} (${rawName}): Tipo de documento "${rawType}" no reconocido, se asignó CC.`);
+                        }
+
+                        const matchedProgram = rawProg ? matchProgramFromExcel(rawProg) : null;
+                        if (rawProg && !matchedProgram) {
+                            warnings.push(`Fila ${rowNum} (${rawName}): Programa "${rawProg}" no coincide con el catálogo; se usará el programa activo.`);
+                        }
+
+                        parsed.push({
+                            name: toTitleCase(rawName),
+                            idType: idType || 'CC',
+                            id: rawId,
+                            expCity: rawCity ? toTitleCase(rawCity) : (state.expCity || 'Barranquilla'),
+                            program: matchedProgram,
+                            book: rawBook,
+                            actaNumber: rawActa,
+                            folio: rawFolio
+                        });
+                    });
+
+                    if (!parsed.length) {
+                        await window.showNotice('No se encontraron registros válidos. Verifique que las columnas coincidan con la Plantilla Excel.');
+                        return;
+                    }
+
+                    batchRecords = parsed;
+                    currentBatchIndex = 0;
+
+                    const panel = document.getElementById('batchPanel');
+                    const fileNameEl = document.getElementById('batchFileName');
+                    const statsEl = document.getElementById('batchStats');
+                    const warningsEl = document.getElementById('batchWarnings');
+
+                    if (panel) panel.classList.remove('hidden');
+                    if (fileNameEl) fileNameEl.textContent = file.name;
+                    if (statsEl) statsEl.textContent = `${parsed.length} estudiante(s) listo(s) para generar`;
+                    if (warningsEl) {
+                        if (warnings.length) {
+                            warningsEl.innerHTML = warnings.map(w => `<p class="m-0">• ${w}</p>`).join('');
+                            warningsEl.classList.remove('hidden');
+                        } else {
+                            warningsEl.innerHTML = '';
+                            warningsEl.classList.add('hidden');
+                        }
+                    }
+
+                    applyBatchStudent(0);
+                } catch (err) {
+                    console.error('Error leyendo Excel:', err);
+                    await window.showNotice('No se pudo leer el archivo Excel. Verifique que tenga un formato válido (.xlsx, .xls o .csv).');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function applyBatchStudent(index) {
+            if (!batchRecords.length) return;
+            const safeIdx = Math.max(0, Math.min(index, batchRecords.length - 1));
+            currentBatchIndex = safeIdx;
+            const rec = batchRecords[safeIdx];
+
+            state.name = rec.name;
+            state.idType = rec.idType;
+            state.id = rec.id;
+            if (rec.expCity) state.expCity = rec.expCity;
+            if (rec.book) state.book = rec.book;
+            if (rec.actaNumber) state.actaNumber = rec.actaNumber;
+            if (rec.folio) state.folio = rec.folio;
+            if (rec.program) {
+                state.course = rec.program.name;
+                state.hours = rec.program.hours;
+                updateRegistryCodePreservingDate(rec.program.registry, rec.program.registryDate);
+            }
+
+            const counterEl = document.getElementById('batchNavCounter');
+            const nameEl = document.getElementById('batchNavName');
+            if (counterEl) counterEl.textContent = `${safeIdx + 1} / ${batchRecords.length}`;
+            if (nameEl) nameEl.textContent = `${rec.name} (${rec.idType} ${rec.id})`;
+
+            updateDisplay();
+        }
+
+        window.prevBatchStudent = function() {
+            if (!batchRecords.length) return;
+            const prevIdx = (currentBatchIndex - 1 + batchRecords.length) % batchRecords.length;
+            applyBatchStudent(prevIdx);
+        };
+
+        window.nextBatchStudent = function() {
+            if (!batchRecords.length) return;
+            const nextIdx = (currentBatchIndex + 1) % batchRecords.length;
+            applyBatchStudent(nextIdx);
+        };
+
+        window.clearBatchUpload = function() {
+            batchRecords = [];
+            currentBatchIndex = 0;
+            const panel = document.getElementById('batchPanel');
+            const warningsEl = document.getElementById('batchWarnings');
+            if (panel) panel.classList.add('hidden');
+            if (warningsEl) {
+                warningsEl.innerHTML = '';
+                warningsEl.classList.add('hidden');
+            }
+        };
+
+        // ==========================================
+        // EXPORTACIÓN PDF Y ZIP (DIPLOMA + ACTA)
+        // ==========================================
+        function sanitizeFileToken(str) {
+            return String(str || 'ESTUDIANTE')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]/gi, '_')
+                .replace(/_+/g, '_')
+                .replace(/^_|_$/g, '')
+                .toUpperCase() || 'ESTUDIANTE';
+        }
+
+        function sanitizeFolderName(str) {
+            return String(str || 'Estudiante')
+                .replace(/[\\/:*?"<>|]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim() || 'Estudiante';
+        }
+
+        async function captureDocumentImage(containerId) {
+            const docContainer = document.getElementById('documentContainer');
+            const actaContainer = document.getElementById('actaContainer');
+            const targetContainer = document.getElementById(containerId);
+            const scaleWrapper = document.getElementById('documentScaleWrapper');
+            if (!targetContainer || !scaleWrapper) throw new Error(`Contenedor no encontrado: ${containerId}`);
+
+            const originalTransform = scaleWrapper.style.transform;
+            const originalTop = scaleWrapper.style.top;
+            const originalLeft = scaleWrapper.style.left;
+            const wasDocHidden = docContainer ? docContainer.classList.contains('hidden') : false;
+            const wasActaHidden = actaContainer ? actaContainer.classList.contains('hidden') : true;
+
+            if (docContainer) docContainer.classList.toggle('hidden', containerId !== 'documentContainer');
+            if (actaContainer) actaContainer.classList.toggle('hidden', containerId !== 'actaContainer');
+
+            scaleWrapper.style.transform = 'none';
+            scaleWrapper.style.top = '0px';
+            scaleWrapper.style.left = '0px';
+
+            if (containerId === 'documentContainer') {
+                const courseEl = document.getElementById('displayCourse');
+                const courseBox = document.getElementById('courseContainer');
+                if (courseEl && courseBox) fitTextInBox(courseEl, courseBox, 44, 16);
+
+                const nameEl = document.getElementById('displayName');
+                const nameBox = document.getElementById('nameContainer');
+                if (nameEl && nameBox) fitTextInBox(nameEl, nameBox, 48, 18);
+            }
+
+            const allImages = targetContainer.querySelectorAll('img');
+            await Promise.all(Array.from(allImages).map(img => {
+                if (img.complete) return Promise.resolve();
+                return new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
+            }));
+            await new Promise(resolve => setTimeout(resolve, 80));
+
+            try {
+                const canvas = await window.html2canvas(targetContainer, {
+                    scale: 2, useCORS: true, allowTaint: true, logging: false, backgroundColor: '#ffffff', width: 794, height: 1123
+                });
+                return canvas.toDataURL('image/jpeg', 0.98);
+            } finally {
+                if (docContainer) docContainer.classList.toggle('hidden', wasDocHidden);
+                if (actaContainer) actaContainer.classList.toggle('hidden', wasActaHidden);
+                scaleWrapper.style.top = originalTop;
+                scaleWrapper.style.left = originalLeft;
+                scaleWrapper.style.transform = originalTransform;
+            }
+        }
+
+        function createSinglePagePDF(imgData) {
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: [794, 1123] });
+            pdf.addImage(imgData, 'JPEG', 0, 0, 794, 1123);
+            return pdf;
+        }
+
+        window.downloadIndividualPDF = async function() {
+            if (!state.name || !state.id) {
+                await window.showNotice("Por favor ingrese el Nombre Completo y Número de Documento del estudiante antes de descargar el PDF.");
+                return;
+            }
+
+            const overlay = document.getElementById('loadingOverlay');
+            setLoadingProgress(true, 'Generando Documentos...', 'Capturando Diploma (1/2)...', 1, 2);
+            overlay.classList.remove('hidden');
+
+            try {
+                const { jsPDF } = window.jspdf;
+                const diplomaImg = await captureDocumentImage('documentContainer');
+
+                setLoadingProgress(true, 'Generando Documentos...', 'Capturando Acta de Grado (2/2)...', 2, 2);
+                const actaImg = await captureDocumentImage('actaContainer');
+
+                const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: [794, 1123] });
+                pdf.addImage(diplomaImg, 'JPEG', 0, 0, 794, 1123);
+                pdf.addPage([794, 1123], 'portrait');
+                pdf.addImage(actaImg, 'JPEG', 0, 0, 794, 1123);
+
+                const safeName = sanitizeFileToken(state.name);
+                pdf.save(`DIPLOMA_Y_ACTA_${safeName}.pdf`);
+            } catch (error) {
+                console.error("Error generando PDF individual:", error);
+                await window.showNotice("Hubo un error al generar el PDF del Diploma y Acta de Grado.");
+            } finally {
+                overlay.classList.add('hidden');
+            }
+        };
+
+        window.downloadIndividualZIP = async function() {
+            if (!state.name || !state.id) {
+                await window.showNotice("Por favor ingrese el Nombre Completo y Número de Documento del estudiante antes de descargar el ZIP.");
+                return;
+            }
+
+            const overlay = document.getElementById('loadingOverlay');
+            setLoadingProgress(true, 'Generando Carpeta (.ZIP)...', 'Generando Diploma (1/2)...', 1, 2);
+            overlay.classList.remove('hidden');
+
+            try {
+                const zip = new window.JSZip();
+                const diplomaImg = await captureDocumentImage('documentContainer');
+
+                setLoadingProgress(true, 'Generando Carpeta (.ZIP)...', 'Generando Acta de Grado (2/2)...', 2, 2);
+                const actaImg = await captureDocumentImage('actaContainer');
+
+                const diplomaPdf = createSinglePagePDF(diplomaImg);
+                const actaPdf = createSinglePagePDF(actaImg);
+
+                const safeToken = sanitizeFileToken(state.name);
+                const folderName = `Diploma y Acta - ${sanitizeFolderName(state.name)}`;
+                const studentFolder = zip.folder(folderName);
+                studentFolder.file(`DIPLOMA_${safeToken}.pdf`, diplomaPdf.output('blob'));
+                studentFolder.file(`ACTA_DE_GRADO_${safeToken}.pdf`, actaPdf.output('blob'));
+
+                const zipBlob = await zip.generateAsync({ type: 'blob' });
+                window.saveAs(zipBlob, `DIPLOMA_Y_ACTA_${safeToken}.zip`);
+            } catch (error) {
+                console.error("Error generando ZIP individual:", error);
+                await window.showNotice("Hubo un error al generar la carpeta comprimida del estudiante.");
+            } finally {
+                overlay.classList.add('hidden');
+            }
+        };
+
+        window.downloadBatchZIP = async function() {
+            if (!batchRecords.length) {
+                await window.showNotice("Primero debe subir un archivo Excel con estudiantes.");
+                return;
+            }
+
+            const overlay = document.getElementById('loadingOverlay');
+            const savedIndex = currentBatchIndex;
+            overlay.classList.remove('hidden');
+
+            try {
+                const zip = new window.JSZip();
+                const usedFolders = new Set();
+
+                for (let i = 0; i < batchRecords.length; i++) {
+                    const rec = batchRecords[i];
+                    setLoadingProgress(true, 'Generando Carpetas (.ZIP)...', `Estudiante ${i + 1} de ${batchRecords.length}: ${rec.name} (Diploma y Acta)`, i + 1, batchRecords.length);
+
+                    applyBatchStudent(i);
+                    const diplomaImg = await captureDocumentImage('documentContainer');
+                    const actaImg = await captureDocumentImage('actaContainer');
+
+                    const diplomaPdf = createSinglePagePDF(diplomaImg);
+                    const actaPdf = createSinglePagePDF(actaImg);
+
+                    const cleanToken = sanitizeFileToken(rec.name);
+                    let folderName = `Diploma y Acta - ${sanitizeFolderName(rec.name)}`;
+                    if (usedFolders.has(folderName.toLowerCase())) {
+                        const cleanId = rec.id.replace(/[^a-z0-9]/gi, '');
+                        folderName = `Diploma y Acta - ${sanitizeFolderName(rec.name)} (${cleanId})`;
+                    }
+                    usedFolders.add(folderName.toLowerCase());
+
+                    const studentFolder = zip.folder(folderName);
+                    studentFolder.file(`DIPLOMA_${cleanToken}.pdf`, diplomaPdf.output('blob'));
+                    studentFolder.file(`ACTA_DE_GRADO_${cleanToken}.pdf`, actaPdf.output('blob'));
+                }
+
+                setLoadingProgress(true, 'Comprimiendo archivo...', 'Empaquetando carpetas de Diplomas y Actas en .ZIP...', batchRecords.length, batchRecords.length);
+                const zipBlob = await zip.generateAsync({ type: 'blob' });
+                const stamp = new Date().toISOString().slice(0, 10);
+                window.saveAs(zipBlob, `DIPLOMAS_Y_ACTAS_${state.institution}_${stamp}.zip`);
+            } catch (error) {
+                console.error("Error generando ZIP masivo:", error);
+                await window.showNotice("Ocurrió un error al generar el archivo ZIP de Diplomas y Actas.");
+            } finally {
+                applyBatchStudent(savedIndex);
+                overlay.classList.add('hidden');
+            }
+        };
+
+        window.downloadBatchMergedPDF = async function() {
+            if (!batchRecords.length) {
+                await window.showNotice("Primero debe subir un archivo Excel con estudiantes.");
+                return;
+            }
+
+            const overlay = document.getElementById('loadingOverlay');
+            const savedIndex = currentBatchIndex;
+            overlay.classList.remove('hidden');
+
+            try {
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: [794, 1123] });
+
+                for (let i = 0; i < batchRecords.length; i++) {
+                    const rec = batchRecords[i];
+                    setLoadingProgress(true, 'Generando PDF Unido...', `Estudiante ${i + 1} de ${batchRecords.length}: ${rec.name} (Diploma + Acta)`, i + 1, batchRecords.length);
+
+                    applyBatchStudent(i);
+                    const diplomaImg = await captureDocumentImage('documentContainer');
+                    if (i > 0) pdf.addPage([794, 1123], 'portrait');
+                    pdf.addImage(diplomaImg, 'JPEG', 0, 0, 794, 1123);
+
+                    const actaImg = await captureDocumentImage('actaContainer');
+                    pdf.addPage([794, 1123], 'portrait');
+                    pdf.addImage(actaImg, 'JPEG', 0, 0, 794, 1123);
+                }
+
+                const stamp = new Date().toISOString().slice(0, 10);
+                pdf.save(`DIPLOMAS_Y_ACTAS_${state.institution}_LOTE_${stamp}.pdf`);
+            } catch (error) {
+                console.error("Error generando PDF unido:", error);
+                await window.showNotice("Ocurrió un error al generar el PDF multipágina.");
+            } finally {
+                applyBatchStudent(savedIndex);
+                overlay.classList.add('hidden');
+            }
+        };
+
+        // ==========================================
+        // SELECTOR DE INSTITUCIÓN (FUNETEC / FUNSODER)
+        // ==========================================
+        window.backToInstitutionSelector = function() {
+            const selectorScreen = document.getElementById('institutionSelectorScreen');
+            const mainApp = document.getElementById('mainApp');
+            if (mainApp) {
+                mainApp.classList.add('hidden');
+                mainApp.classList.remove('flex');
+            }
+            if (selectorScreen) selectorScreen.classList.remove('hidden');
+        };
+
+        window.selectInstitution = function(instKey) {
+            const key = INSTITUTIONS_CONFIG[instKey] ? instKey : 'FUNETEC';
+            state.institution = key;
+            window.currentActiveInstitution = key;
+            const cfg = INSTITUTIONS_CONFIG[key];
+
+            const selectorScreen = document.getElementById('institutionSelectorScreen');
+            const mainApp = document.getElementById('mainApp');
+            if (selectorScreen) selectorScreen.classList.add('hidden');
+            if (mainApp) {
+                mainApp.classList.remove('hidden');
+                mainApp.classList.add('flex');
+            }
+
+            const badge = document.getElementById('activeInstitutionBadge');
+            if (badge) {
+                badge.textContent = cfg.shortName;
+                badge.className = key === 'FUNSODER'
+                    ? 'inline-block mt-1 px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-800'
+                    : 'inline-block mt-1 px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-100 text-red-800';
+            }
+
+            const dispShort = document.getElementById('displayInstitutionShortName');
+            const dispFull = document.getElementById('displayInstitutionFullName');
+            const dispApproval1 = document.getElementById('displayApprovalLine1');
+            const dispApproval2 = document.getElementById('displayApprovalLine2');
+            const idLineFunetec = document.getElementById('displayIdLineFunetec');
+            const idLineFunsoder = document.getElementById('displayIdLineFunsoder');
+            const actaShort = document.getElementById('actaInstitutionShortName');
+            const actaFull = document.getElementById('actaInstitutionFullName');
+            const actaNit = document.getElementById('actaNit');
+            const actaLicenseLine = document.getElementById('actaLicenseLine');
+            const actaSecretariatLine = document.getElementById('actaSecretariatLine');
+            const actaJurisdictionType = document.getElementById('actaJurisdictionType');
+            const actaSignatoriesIntro = document.getElementById('actaSignatoriesIntro');
+            const actaDirectorTitleText = document.getElementById('actaDirectorTitleText');
+            const actaSecretaryTitleText = document.getElementById('actaSecretaryTitleText');
+            const actaFooterAddress = document.getElementById('actaFooterAddress');
+            const actaFooterPhone = document.getElementById('actaFooterPhone');
+            const actaFooterEmail = document.getElementById('actaFooterEmail');
+
+            if (dispShort) dispShort.textContent = cfg.shortName;
+            if (dispFull) {
+                dispFull.textContent = cfg.fullNameDiploma;
+                dispFull.classList.toggle('hidden', !cfg.showFullNameInDiploma);
+            }
+            if (dispApproval1) dispApproval1.textContent = cfg.approvalLine1;
+            if (dispApproval2) dispApproval2.textContent = cfg.approvalLine2;
+            if (idLineFunetec) idLineFunetec.classList.toggle('hidden', key === 'FUNSODER');
+            if (idLineFunsoder) idLineFunsoder.classList.toggle('hidden', key !== 'FUNSODER');
+            if (actaShort) actaShort.textContent = cfg.shortName;
+            if (actaFull) actaFull.textContent = cfg.fullNameActa;
+            if (actaNit) actaNit.textContent = cfg.nit;
+            if (actaLicenseLine) actaLicenseLine.textContent = cfg.actaLicenseLine;
+            if (actaSecretariatLine) actaSecretariatLine.textContent = cfg.actaSecretariatLine;
+            if (actaJurisdictionType) actaJurisdictionType.textContent = cfg.actaJurisdictionType;
+            if (actaSignatoriesIntro) actaSignatoriesIntro.textContent = cfg.actaSignatoriesIntro;
+            if (actaDirectorTitleText) actaDirectorTitleText.textContent = cfg.actaDirectorTitle;
+            if (actaSecretaryTitleText) actaSecretaryTitleText.textContent = cfg.actaSecretaryTitle;
+            if (actaFooterAddress) actaFooterAddress.textContent = cfg.actaFooterAddress;
+            if (actaFooterPhone) actaFooterPhone.textContent = cfg.actaFooterPhone;
+            if (actaFooterEmail) actaFooterEmail.textContent = cfg.actaFooterEmail;
+
+            state.givenCity = cfg.defaultGivenCity;
+            const currentCatalog = getActiveProgramsCatalog();
+            if (!currentCatalog.some(p => normalizeForMatch(p.name) === normalizeForMatch(state.course))) {
+                state.course = cfg.defaultCourse;
+                state.programRegistry = cfg.defaultRegistry;
+                state.hours = cfg.defaultHours;
+            }
+
+            if (cfg.defaultSigns) {
+                applyInstitutionDefaultSignatures(key);
+            }
+
+            loadSignaturesFromStorage();
+            [1, 2, 3].forEach(n => renderSignatureImage(n));
+            if (typeof window.subscribeCloudSignatures === 'function') {
+                window.subscribeCloudSignatures(key);
+            }
+            renderCourseOptions(state.course);
+            bindFormEvents();
+            window.initWatermark();
+            window.initRibbon();
+            updateDisplay();
+            window.scaleDocument();
+
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    updateDisplay();
+                    window.scaleDocument();
+                });
+            }
+        };
+
+        // INICIALIZACIÓN
+        window.addEventListener('resize', window.scaleDocument);
+        window.addEventListener('DOMContentLoaded', () => {
+            [1, 2, 3].forEach(n => {
+                const container = document.getElementById(`sign${n}ImageContainer`);
+                if (container) defaultSignatureSVGs[n] = container.innerHTML;
+            });
+
+            const excelInput = document.getElementById('uploadExcel');
+            if (excelInput) excelInput.addEventListener('change', handleExcelUpload);
+        });
+    </script>
+</body>
+</html>
