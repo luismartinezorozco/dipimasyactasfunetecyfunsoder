@@ -383,24 +383,6 @@
                         <h3 class="text-sm font-bold text-gray-800">Configuración de Firmas (3)</h3>
                         <span id="cloudSyncBadge" class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">Conectando nube...</span>
                     </div>
-                    <!-- Aviso de permisos Firestore (solo visible si Firebase bloquea la escritura/lectura) -->
-                    <div id="firestoreRulesHelp" class="hidden mb-4 bg-red-50 border border-red-200 rounded-lg p-3 text-left">
-                        <p class="text-[11px] font-bold text-red-800 mb-1">Permisos de Firestore bloqueados</p>
-                        <p class="text-[10px] text-red-700 leading-relaxed mb-2">
-                            En tu consola de Firebase &rarr; <strong>Firestore Database &rarr; Reglas</strong>, pega estas reglas y haz clic en <strong>Publicar</strong>:
-                        </p>
-                        <pre id="firestoreRulesCode" class="bg-white border border-red-200 rounded p-2 text-[9px] text-gray-800 overflow-x-auto mb-2 select-all">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /firmas_institucionales/{docId} {
-      allow read, write: if request.auth != null;
-    }
-  }
-}</pre>
-                        <button type="button" onclick="copyFirestoreRules()" class="w-full py-1.5 px-2 bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold rounded transition-colors">
-                            Copiar reglas de Firestore
-                        </button>
-                    </div>
                     <div class="mb-4 bg-gray-50 p-3 rounded-lg border border-gray-200">
                         <div class="flex items-center justify-between mb-2">
                             <h4 class="text-xs font-bold text-gray-700">Firma Izquierda (Rector)</h4>
@@ -730,35 +712,16 @@ service cloud.firestore {
 
         function setCloudBadge(text, isReady, isError = false) {
             const badge = document.getElementById('cloudSyncBadge');
-            const helpBox = document.getElementById('firestoreRulesHelp');
             if (!badge) return;
             badge.textContent = text;
             if (isError) {
-                badge.className = 'text-[10px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded';
-                if (helpBox) helpBox.classList.remove('hidden');
+                badge.className = 'text-[10px] font-bold text-gray-600 bg-gray-200 px-2 py-0.5 rounded';
             } else if (isReady) {
                 badge.className = 'text-[10px] font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded';
-                if (helpBox) helpBox.classList.add('hidden');
             } else {
                 badge.className = 'text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded';
             }
         }
-
-        window.copyFirestoreRules = function() {
-            const codeEl = document.getElementById('firestoreRulesCode');
-            if (!codeEl) return;
-            const temp = document.createElement('textarea');
-            temp.value = codeEl.textContent;
-            document.body.appendChild(temp);
-            temp.select();
-            try {
-                document.execCommand('copy');
-                if (typeof window.showNotice === 'function') {
-                    window.showNotice('Reglas copiadas. Pégalas en Firebase Console > Firestore Database > Reglas y haz clic en Publicar.');
-                }
-            } catch (_) {}
-            document.body.removeChild(temp);
-        };
 
         function getSignaturesDocRef(instKey) {
             const cleanInst = (instKey === 'FUNSODER') ? 'FUNSODER' : 'FUNETEC';
@@ -779,8 +742,8 @@ service cloud.firestore {
                 }
                 setCloudBadge('Guardado en nube', true);
             }, (error) => {
-                console.warn('Permisos pendientes en Firestore:', error.code || error.message);
-                setCloudBadge('Configurar reglas Firebase', false, true);
+                console.warn('Error de lectura en Firestore:', error.code || error.message);
+                setCloudBadge('Modo sesión', false, true);
             });
         };
 
@@ -799,8 +762,8 @@ service cloud.firestore {
                     }, { merge: true });
                     setCloudBadge('Guardado en nube', true);
                 } catch (err) {
-                    console.warn('No se pudo escribir en Firestore por reglas:', err.code || err.message);
-                    setCloudBadge('Configurar reglas Firebase', false, true);
+                    console.warn('No se pudo guardar en Firestore:', err.code || err.message);
+                    setCloudBadge('Modo sesión', false, true);
                 }
             }, 350);
         };
